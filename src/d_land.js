@@ -150,6 +150,59 @@ D.land=[
  risks:['Industrial zoning suited for logistics, textile warehousing, or agro-chemical distribution.'],
  approx:'Placed at Toshloq district between Fergana and Margilan.',src:[S.lex177]},
 
+/* ---- FLAGSHIP STATE SKYSCRAPERS & HOTELS FROM MIIT PRIVATIZATION BOOK ---- */
+{id:'l-tashcity-towers',name:'Tashkent City 3 State Bank Skyscrapers (229,123 m²)',short:'Tashkent City 3 Towers',alt:'SQB Tower (33 fl, 82.3k m²), Aloqabank Tower (26 fl, 80.6k m²), Asakabank Tower (26 fl, 66.2k m²)',
+ lat:41.316,lon:69.248,region:'Tashkent City',regId:'reg-tashkent-city',track:'land',sector:'realestate',kind:'re',
+ ha:3.5,valM:420,valTxt:'229,123 m² Grade-A towers · 1,219 parking',status:'MIIT Prospectus · Flagship Commercial Towers',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 9)',
+ deck:S.miitpdf,
+ facts:[
+  ['Sanoat Qurilish Bank (SQB) Building','33 floors · 82,284 m² total area (~80% net usable) · 456 underground parking lots · Tashkent City IBC.'],
+  ['Aloqabank Building','26 floors · 80,637 m² total area (~80% net usable) · 431 parking lots · Tashkent City IBC.'],
+  ['Asakabank Building','26 floors · 66,202 m² total area (~80% net usable) · 332 parking lots · Tashkent City IBC.'],
+  ['Strategic rationale','Divesting high-cost flagship headquarters frees up hundreds of millions in bank tier-1 capital ahead of SQB, Asakabank, and Aloqabank privatizations.']
+ ],
+ risks:['Absorption of 229,000 m² of Grade-A office space tests Tashkent\'s commercial office occupancy and corporate lease yields.'],
+ approx:'Placed directly at Tashkent City International Business Center (IBC), Shaykhantahur.',src:[S.miitpdf,S.davsec]},
+
+{id:'l-hotel-uzb',name:'Hotel Uzbekistan LLC (80.10%)',short:'Hotel Uzbekistan',alt:'80.10% state stake · Iconic 315-room Amir Temur Sq. landmark · $3.3M income · RevPAR $28',
+ lat:41.311,lon:69.284,region:'Tashkent City',regId:'reg-tashkent-city',track:'land',sector:'realestate',kind:'re',
+ pct:80.1,ha:1.5,valM:40,valTxt:'315 rooms · $3.3M income · RevPAR $28',status:'MIIT Prospectus · Landmark Hotel Sale',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 10)',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','80.10% LLC stake in Tashkent\'s iconic Soviet-modernist flagship hotel overlooking Amir Temur Square.'],
+  ['Official MIIT metrics','315 guest rooms · Annual Income: $3.3 million · Total Assets: $1.6 million · Authorized Capital: $550k · RevPAR: $28.']
+ ],
+ risks:['Protected modernist façade and heavy full-renovation CapEx required to reposition rooms from $28 RevPAR into 5-star pricing.'],
+ approx:'Placed directly at Hotel Uzbekistan, Amir Temur Square, central Tashkent.',src:[S.miitpdf,S.davsec]},
+
+{id:'l-zomin-hotels',name:'Zomin Resort 3 Branded Hotels (Wyndham / Tryp / Ramada)',short:'Zomin 3 Branded Hotels',alt:'99.99% each · 326 rooms · 3.0 ha · 7,655 m² · Jizzakh alpine resort',
+ lat:39.675,lon:68.455,region:'Jizzakh',regId:'reg-jizzakh',track:'land',sector:'realestate',kind:'re',
+ pct:99.99,ha:3.0,valM:45,valTxt:'326 rooms · 3.0 ha · 3 Wyndham hotels',status:'MIIT Prospectus · 99.99% Hospitality Sales',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 10)',
+ deck:S.miitpdf,
+ facts:[
+  ['Wyndham Garden Zomin Resort (99.99%)','100 rooms · 1.0 ha land plot · 2,525 m² building area.'],
+  ['Tryp by Wyndham Zomin Resort (99.99%)','110 rooms · 1.0 ha land plot · 2,650 m² building area.'],
+  ['Ramada Encore Zomin Resort (99.99%)','116 rooms · 1.0 ha land plot · 2,480 m² building area.'],
+  ['Destination context','Located in the newly upgraded Zomin National Park / Suffa Plateau tourist zone (Jizzakh also allocates 68.0 ha in Zomin district under PF-177 Annex 7).']
+ ],
+ risks:['Seasonality in alpine resort occupancy; relies on regional air/rail connectivity and domestic weekend tourism growth.'],
+ approx:'Placed at Zomin Tourist & Recreation Zone, Zomin district, Jizzakh Region.',src:[S.miitpdf,S.lex177]},
+
+{id:'l-khiva-farovon',name:'Khiva Farovon Hotel LLC (100%)',short:'Khiva Farovon Hotel',alt:'100% state stake · 106 rooms · $30.5M assets · $1.5M income · RevPAR $22',
+ lat:41.384,lon:60.354,region:'Khorezm',regId:'reg-khorezm',track:'land',sector:'realestate',kind:'re',
+ pct:100,ha:2.0,valM:31,valTxt:'106 rooms · $30.5M assets · RevPAR $22',status:'MIIT Prospectus · 100% Hotel Sale',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 10)',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','100% LLC stake in Khiva\'s premier 5-star modern heritage resort hotel next to UNESCO-listed Ichan Kala.'],
+  ['Official MIIT metrics','106 rooms · Annual Income: $1.5 million · Total Assets: $30.5 million · Authorized Capital: $31.2 million · RevPAR: $22.']
+ ],
+ risks:['High book value ($30.5M assets) relative to current $1.5M annual revenue / $22 RevPAR implies significant negotiation gap unless seasonal Silk Road occupancy climbs.'],
+ approx:'Placed directly at Farovon Khiva Hotel, Khiva, Khorezm Region.',src:[S.miitpdf]},
+
 /* ---- MAJOR INDUSTRIAL & FREE ECONOMIC ZONE LAND CORRIDORS (PF-177 8,000 HA + FEZs) ---- */
 {id:'l-fez-navoi',name:'Navoi FEZ & Karmana Industrial Land Corridor',short:'Navoi FEZ / Karmana',alt:'569.6 ha PF-177 Navoi land (146.4 ha in Karmana) · Uzbekistan\'s oldest FEZ',
  lat:40.145,lon:65.245,region:'Navoi',regId:'reg-navoi',track:'land',sector:'industry',kind:'fez',

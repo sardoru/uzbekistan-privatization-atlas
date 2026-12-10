@@ -234,6 +234,26 @@ a:hover{opacity:.88}
 .sheet-acts button:hover,.sheet-acts a:hover{background:var(--surface2)}
 .sheet-acts .pri{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:500}
 .sheet-acts .pri:hover{opacity:.9;background:var(--fg)}
+.sheet-acts .deck-btn{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--fg);font-weight:500}
+.sheet-acts .deck-btn:hover{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.deck-cta{margin-top:12px;padding:9px 11px;border:1px solid var(--accent);border-radius:3px;background:color-mix(in srgb,var(--accent) 10%,var(--surface2));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.deck-cta>div{min-width:0}
+.deck-cta b{display:block;font-family:var(--f-display);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.deck-cta span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.deck-cta a{flex:none;padding:5px 10px;border-radius:3px;background:var(--fg);color:var(--bg);font-size:11.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.deck-cta a:hover{opacity:.9}
+.deck-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.deck-list li{padding:8px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--surface2);display:grid;gap:5px}
+.deck-list b{font-size:13px;line-height:1.3;color:var(--fg)}
+.deck-list .note{font-size:11.5px;line-height:1.38}
+.deck-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.deck-acts a,.deck-acts button{border:1px solid var(--line2);border-radius:3px;background:var(--surface);color:var(--fg);padding:3.5px 8px;font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.deck-acts a.pdf{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface));font-weight:500}
+.deck-acts a:hover,.deck-acts button:hover{background:var(--surface3)}
+.stage-grid{display:grid;gap:6px;margin:6px 0 10px}
+.stage-card{padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface2)}
+.stage-card b{display:block;font-family:var(--f-display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.stage-card span{display:block;font-size:12px;color:var(--muted);line-height:1.38;margin-top:2px}
 @keyframes panelFlash{0%{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}100%{background:var(--surface)}}
 .panel.flash .body{animation:panelFlash .55s ease-out}
 
@@ -434,7 +454,7 @@ const gBase=sv('g',{},world),gRegs=sv('g',{},world),gUzOut=sv('g',{},world),gGeo
 
 const TRACK={
   pf177:{n:'PF-177 Stakes (Aug 2026)',short:'PF-177',col:'var(--tr-pf177)'},
-  pf70:{n:'PF-70 Tenders & 10 TPPs',short:'PF-70 / TPPs',col:'var(--tr-pf70)'},
+  pf70:{n:'PQ-145 / PF-70 & 10 TPPs',short:'PQ-145 / TPPs',col:'var(--tr-pf70)'},
   uznif:{n:'UzNIF & IPO Pipeline',short:'UzNIF / IPO',col:'var(--tr-uznif)'},
   land:{n:'Land & Real Estate',short:'Land & RE',col:'var(--tr-land)'},
   completed:{n:'Completed Deals (2021–26)',short:'Completed',col:'var(--tr-completed)'},
@@ -450,7 +470,7 @@ const SECTOR={
 };
 const KIND_LBL={
   corp:'State corporate stake',tpp:'Thermal power plant',ipo:'UzNIF / IPO flagship',
-  land:'Land privatization zone',re:'PF-177 real estate complex',fez:'FEZ & regional land corridor',
+  land:'Land privatization zone',re:'State real estate complex',fez:'FEZ & regional land corridor',
   done:'Completed privatization',alert:'Reversed / contested deal',region:'Administrative region'
 };
 
@@ -723,7 +743,8 @@ function renderSheet(o){
     const tMeta=TRACK[it.track],sMeta=SECTOR[it.sector];
     const firstFact=(it.facts&&it.facts[0])?`${it.facts[0][0]}: ${it.facts[0][1]}`:(it.alt||'');
     const src0=(it.src&&it.src[0])?it.src[0]:null;
-    const shortVal=it.ha&&it.track==='land'?fmtHa(it.ha):(it.valTxt&&it.valTxt.length<=24?it.valTxt:(it.valM?`${fmtVal(it.valM)} scale`:it.status.split('·')[0].trim()));
+    const leftStat=it.pct!=null?it.pct+'% stake':(it.ha?fmtHa(it.ha):'See dossier');
+    const shortVal=it.pct!=null&&it.ha&&it.track==='land'?fmtHa(it.ha):(it.valTxt&&it.valTxt.length<=24?it.valTxt:(it.valM?`${fmtVal(it.valM)} scale`:it.status.split('·')[0].trim()));
     sh.innerHTML=`
       <div class="sheet-hd"><b>${esc(it.name)}</b><button class="sheet-x" data-sh="close" aria-label="Clear selection">×</button></div>
       <div class="sheet-meta">
@@ -732,14 +753,15 @@ function renderSheet(o){
         <span class="tag">${esc(it.region)}</span>
       </div>
       <div class="sheet-stats">
-        <div class="sheet-stat"><b>${it.pct!=null?it.pct+'% stake':(it.ha?fmtHa(it.ha):'See dossier')}</b><span>${esc(it.decree.split('·')[0].trim())}</span></div>
+        <div class="sheet-stat"><b>${esc(leftStat)}</b><span>${esc(it.decree.split('·')[0].trim())}</span></div>
         <div class="sheet-stat"><b>${esc(shortVal)}</b><span>${esc(it.status.split('·')[0].trim())}</span></div>
       </div>
       <p class="sheet-note">${esc(firstFact)}</p>
       <div class="sheet-acts">
         <button class="pri" data-sh="panel">Full Tender Dossier →</button>
+        ${it.deck?`<a class="deck-btn" href="${esc(it.deck[1])}" target="_blank" rel="noopener">Pitch Deck PDF ↗</a>`:''}
         <button data-sh="zoom">Zoom to Pin</button>
-        ${src0?`<a href="${esc(src0[1])}" target="_blank" rel="noopener">Source ↗</a>`:''}
+        ${!it.deck&&src0?`<a href="${esc(src0[1])}" target="_blank" rel="noopener">Source ↗</a>`:''}
       </div>`;
   }
   sh.hidden=false;
@@ -899,6 +921,7 @@ function dealDetail(o){
     m+=meter(lbl,it.pct/100,it.status||'',it.valTxt||fmtVal(it.valM),tMeta.col);
   }
   const landBox=it.ha?`<div class="statgrid" style="grid-template-columns:1fr 1fr"><div class="stat"><b style="color:var(--tr-land)">${fmtHa(it.ha)}</b><span>Associated land footprint</span></div><div class="stat"><b>${esc(it.region)}</b><span>Region (<a href="#" data-go="${it.regId}">open region dossier</a>)</span></div></div>`:'';
+  const deckBox=it.deck?`<div class="deck-cta"><div><b>Official MIIT Investor Pitch Deck</b><span>${esc(it.deck[0])}</span></div><a href="${esc(it.deck[1])}" target="_blank" rel="noopener">PDF ↗</a></div>`:'';
   const linked84=DATA.pf177All.filter(x=>x.go===it.id);
   const rel=ALL_DEALS.filter(x=>x.id!==it.id&&x.regId===it.regId).slice(0,5);
 
@@ -906,7 +929,7 @@ function dealDetail(o){
     <h2>${esc(it.name)}</h2>
     ${it.alt?`<div class="sub">${esc(it.alt)}</div>`:''}
     <div class="tags">${tags.join('')}</div>
-    ${m}${landBox}
+    ${m}${landBox}${deckBox}
     <dl class="facts">
       <dt>Decree / Basis</dt><dd>${esc(it.decree)}</dd>
       <dt>Region</dt><dd><a href="#" data-go="${it.regId}">${esc(it.region)}</a></dd>
@@ -1104,7 +1127,26 @@ function render(){
       <h3>UzNIF holdings &amp; 12 direct IPO flagships (${list.length} mapped)</h3>
       <ul class="list">${list.map(d=>row(d.id,'var(--tr-uznif)',d.name,d.valM>=1000?fmtVal(d.valM):`${d.pct}%`,`${d.region} · ${d.status}`,d.pct/100)).join('')}</ul>`;
   }else{
-    body.innerHTML=`<h2>Sources &amp; Methodology</h2>
+    body.innerHTML=`<h2>Legal Framework, Pitch Decks &amp; Sources</h2>
+      <div class="sub">Law No. OʻRQ-907 (Lex.uz 6800650) · PQ-145 (7488164) · PF-177 (8458324) · Official MIIT &amp; UzSAMA prospectuses</div>
+      <h3>Official MIIT / UzSAMA investor pitch decks (${DATA.pitchDecks.length} PDFs)</h3>
+      <ul class="deck-list">
+        ${DATA.pitchDecks.map(d=>`<li><b>${esc(d.t)}</b><span class="note">${esc(d.sub)}</span><div class="deck-acts"><a class="pdf" href="${esc(d.s[1])}" target="_blank" rel="noopener">Download Official PDF ↗</a><button data-go="${d.go}">Locate on map →</button></div></li>`).join('')}
+      </ul>
+      <h3>Official portals &amp; investor contacts</h3>
+      <ul class="deck-list">
+        ${DATA.portals.map(p=>`<li><b><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.n)} ↗</a></b><span class="note">${esc(p.d)}</span></li>`).join('')}
+      </ul>
+      <h3>Law No. OʻRQ-907 — 7 statutory privatization methods</h3>
+      <p class="note" style="margin-bottom:6px">In force since 16 May 2024 (amended Jan/Feb 2025, Mar &amp; Nov 2026). International professional valuers’ reference ranges bypass national valuation standard expert review; trust-managed shares are offered first to the trustee at appraised value; strategic SOEs may carry a publicly disclosed temporary special participation right.</p>
+      <table class="tbl"><thead><tr><th style="width:36%">Method</th><th>How it works</th></tr></thead><tbody>
+        ${DATA.law907Methods.map(x=>`<tr><td><b>${esc(x.m)}</b></td><td>${esc(x.w)}</td></tr>`).join('')}
+      </tbody></table>
+      <h3>3 official transaction stages (Law OʻRQ-907)</h3>
+      <div class="stage-grid">
+        ${DATA.txStages.map((x,i)=>`<div class="stage-card"><b>${i+1}. ${esc(x.s)}</b><span>${esc(x.m)}</span></div>`).join('')}
+      </div>
+      <h3>Methodology &amp; official accounting</h3>
       ${DATA.method.map(p=>`<p style="margin-top:8px" class="note">${p}</p>`).join('')}
       <h3>Primary &amp; international sources (${DATA.sources.length})</h3>
       <ol class="src">${DATA.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ol>`;
@@ -1115,7 +1157,7 @@ function render(){
 /* ---------- top layer chips & legend ---------- */
 const LAY=[
   ['pf177','PF-177 Stakes',1,DATA.entities.filter(d=>d.track==='pf177').length,'<circle cx="6" cy="6" r="4.3" fill="var(--tr-pf177)"/>'],
-  ['pf70','PF-70 & TPPs',1,DATA.entities.filter(d=>d.track==='pf70').length,'<path d="M6 1L11 6L6 11L1 6Z" fill="var(--tr-pf70)"/>'],
+  ['pf70','PQ-145 & TPPs',1,DATA.entities.filter(d=>d.track==='pf70').length,'<path d="M6 1L11 6L6 11L1 6Z" fill="var(--tr-pf70)"/>'],
   ['uznif','UzNIF & IPOs',1,DATA.entities.filter(d=>d.track==='uznif').length,'<polygon points="6,1 10.5,3.5 10.5,8.5 6,11 1.5,8.5 1.5,3.5" fill="var(--tr-uznif)"/>'],
   ['land','Land & RE',1,DATA.land.length,'<rect x="1.8" y="1.8" width="8.4" height="8.4" rx="1.2" fill="var(--tr-land)"/>'],
   ['regions','Regions & Land',1,14,'<rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="var(--tr-land)" stroke-width="1.5"/><path d="M6 1.5v9M1.5 6h9" stroke="var(--tr-land)" stroke-width="1.1"/>'],

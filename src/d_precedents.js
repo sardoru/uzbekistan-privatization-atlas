@@ -4,18 +4,19 @@
 */
 D.precedents=[
 /* ==================== COMPLETED LANDMARK PRIVATIZATIONS ==================== */
-{id:'c-mobiuz',name:'Mobiuz (Universal Mobile Systems)',short:'Mobiuz ($351M)',alt:'SOLD JUNE 2026 · 100% to US consortium (McKim & Co + JVR) for $351M + $500M capex',
+{id:'c-mobiuz',name:'Mobiuz (Universal Mobile Systems)',short:'Mobiuz ($351M)',alt:'SOLD JUNE 2026 · 100% to US consortium ($351M + $500M) · Pre-sale: $166M rev, $38M EBITDA, 7.8M users',
  lat:41.319,lon:69.295,region:'Tashkent City',regId:'reg-tashkent-city',track:'completed',sector:'transport',kind:'done',
  pct:100,valM:351,valTxt:'$351M price + $500M 5G commitment',status:'COMPLETED JUNE 2026 · Landmark Telecom Exit',
- decree:'PF-70 / UzSAMA International Tender (Rothschild & KPMG)',
+ decree:'PQ-145 #1 / UzSAMA International Tender (Rothschild & KPMG)',
+ deck:S.miitpdf,
  facts:[
   ['Buyer','US-led consortium comprising McKim & Company and technology partner JVR Enterprises.'],
-  ['Deal value','$351 million purchase price for 100% state equity PLUS a binding $500 million capital-investment commitment for 5G and digital network expansion.'],
-  ['Advisors','Rothschild & Co (lead privatization consultant) and KPMG (valuation/due diligence).'],
-  ['Significance','Largest completed privatization cash sale in Uzbekistan\'s history (surpassing Ipoteka Bank\'s $324M) and first major US-led telecom acquisition in Central Asia.']
+  ['Deal value','$351 million purchase price for 100% state equity PLUS a binding $500 million capital-investment commitment for 5G and digital network expansion (~9.2× pre-sale EBITDA).'],
+  ['Official MIIT pre-sale metrics','Net Revenue: $166 million · EBITDA: $38 million · Subscribers: 7.8 million · ARPU: $1.8 · Authorized Capital: $81.4 million.'],
+  ['Advisors','Rothschild & Co (lead privatization consultant) and KPMG (valuation/due diligence).']
  ],
- risks:['Sets a high competitive benchmark for Uzbektelecom\'s upcoming SPO and remaining PF-70 tenders.'],
- approx:'Placed at Mobiuz headquarters, Amir Temur Ave., Tashkent.',src:[S.mobiuz,S.cappa70]},
+ risks:['Sets a high competitive benchmark for Uzbektelecom\'s upcoming SPO and remaining PQ-145 tenders.'],
+ approx:'Placed at Mobiuz headquarters, Amir Temur Ave., Tashkent.',src:[S.mobiuz,S.miitpdf,S.lex145,S.cappa70]},
 
 {id:'c-ipoteka',name:'Ipoteka Bank',short:'Ipoteka Bank ($324M)',alt:'SOLD 2023 · Majority stake to Hungary\'s OTP Bank for $324M',
  lat:41.315,lon:69.266,region:'Tashkent City',regId:'reg-tashkent-city',track:'completed',sector:'finance',kind:'done',
@@ -99,6 +100,30 @@ D.precedents=[
  ],
  risks:['Kaspi.kz\'s withdrawal before final bidding raised questions among foreign fintech investors about regulatory symmetry.'],
  approx:'Placed in central Tashkent financial corridor.',src:[S.humo]},
+
+{id:'c-rubber',name:'First Rubber Engineering Plant (Birinchi Rezinotexnika)',short:'Angren Rubber ($80M)',alt:'SOLD · $80M · Central Asia\'s sole auto/agricultural tire & conveyor-belt plant (Angren FEZ)',
+ lat:41.008,lon:70.068,region:'Tashkent Region',regId:'reg-tashkent-region',track:'completed',sector:'industry',kind:'done',
+ pct:100,valM:80,valTxt:'$80M (MIIT Slide 1 benchmark)',status:'COMPLETED · Foreign Strategic Industrial Exit',
+ decree:'UzSAMA Strategic Privatization (MIIT Prospectus Slide 1)',
+ deck:S.miitpdf,
+ facts:[
+  ['Deal value','$80 million sale highlighted in MIIT / UzSAMA\'s flagship completed foreign-investor privatization roster (sold to Tatneft / Bars tires investor group).'],
+  ['Asset profile','Located in Angren Free Economic Zone; Central Asia\'s only full-scale manufacturer of automotive tires, agricultural tires, and heavy industrial conveyor belts.']
+ ],
+ risks:['Demonstrated industrial divestment inside Angren FEZ despite earlier capacity-utilization challenges.'],
+ approx:'Placed at Birinchi Rezinotexnika plant in Angren FEZ, Tashkent Region.',src:[S.miitpdf,S.davsec]},
+
+{id:'c-uzautotrailer',name:'UzAuto Trailer LLC (Samarkand)',short:'UzAuto Trailer ($50M)',alt:'SOLD · $50M · Heavy trucks, semi-trailers & special municipal vehicles (Jomboy)',
+ lat:39.708,lon:67.088,region:'Samarkand',regId:'reg-samarkand',track:'completed',sector:'industry',kind:'done',
+ pct:100,valM:50,valTxt:'$50M (MIIT Slide 1 benchmark)',status:'COMPLETED · Commercial Vehicle Exit',
+ decree:'UzSAMA Strategic Privatization (MIIT Prospectus Slide 1)',
+ deck:S.miitpdf,
+ facts:[
+  ['Deal value','$50 million completed privatization cited in MIIT / UzSAMA\'s flagship foreign-investor benchmark table (acquired by Tatarstan\'s Technopolis Khimgrad / industrial consortium).'],
+  ['Asset profile','Produces Kamaz/heavy-duty chassis superstructures, dump trucks, tankers, and agricultural trailers in Jomboy district, Samarkand.']
+ ],
+ risks:['Early automotive-cluster divestment preceding SamAuto ($80M, Nov 2025) and the upcoming UzAuto Motors tender.'],
+ approx:'Placed at UzAuto Trailer industrial complex, Jomboy, Samarkand Region.',src:[S.miitpdf,S.davsec]},
 
 {id:'c-poytaxtbank',name:'Poytaxt Bank',short:'Poytaxt Bank ($10M)',alt:'SOLD 2024 · 100% to UAE\'s Bond Investments Ltd. for $10M',
  lat:41.314,lon:69.270,region:'Tashkent City',regId:'reg-tashkent-city',track:'completed',sector:'finance',kind:'done',

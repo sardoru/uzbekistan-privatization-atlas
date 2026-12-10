@@ -1,5 +1,5 @@
-/* Header KPIs, 2020–2026 privatization proceeds series, PF-177 terms, editorial overview, method & bibliography. */
-D.asof='Presidential Decree PF-177 (28 Aug 2026), PF-70 strategic tenders, UzNIF LSE IPO & regional land allocations — compiled Dec 2026 from Lex.uz, UzSAMA & LSE filings.';
+/* Header KPIs, 2020–2026 privatization proceeds series, PF-177 terms, Law OʻRQ-907 methods, editorial overview, method & bibliography. */
+D.asof='Presidential Decree PF-177 (28 Aug 2026), PQ-145 / PF-70 strategic tenders, MIIT investor pitch books, UzNIF LSE IPO & regional land allocations — compiled Dec 2026 from Lex.uz, UzSAMA, MIIT & LSE.';
 
 D.kpi=[
  {v:'€7.6B',u:'100T UZS',l:'PF-177 state assets on sale'},
@@ -28,8 +28,43 @@ D.pf177Terms=[
  {rule:'5-year 0% installment',before:'3 years',now:'Up to 5 years (0% interest)',note:'Unlocked upon paying 35% of lot value within 3 months.'},
  {rule:'7-year 0% installment',before:'Not available',now:'Up to 7 years (0% interest)',note:'Unlocked upon paying 50% of lot value within 6 months.'},
  {rule:'Early redevelopment right',before:'Only at 100% paid',now:'Permitted at 50% paid',note:'Buyers may renovate, reconstruct, or demolish & rebuild before final payoff.'},
+ {rule:'Collateral pledge right',before:'Only at 100% paid',now:'Permitted at 35% paid (1 mo)',note:'Buyer paying ≥35% within 1 month may pledge property as bank collateral with an insurance policy or bank guarantee for remaining balance.'},
  {rule:'Unsold price step-down',before:'Static book floor',now:'−10% steps down to 10% book',note:'Triggered after 3 months unsold; Davaktiv can also split/re-bundle lots after 2 months.'},
  {rule:'Symbolic 1M UZS relistings',before:'Repeated failed lots',now:'84 lots from 1M UZS (~$80)',note:'Annex 9 relists long-unsold regional assets (led by Karakalpakstan 20, Jizzakh 18).'}
+];
+
+/* Official statutory privatization methods under Law No. OʻRQ-907 (14 Feb 2024, amended Jan/Feb 2025, Mar & Nov 2026) — Invest Uzbekistan / Lex.uz doc 6800650. */
+D.law907Methods=[
+ {m:'Electronic auction',w:'Ascending-price online bidding on E-auksion.uz for state real estate & non-conditional assets (excluding special-condition equity stakes).'},
+ {m:'Competitive tender',w:'Used when buyer carries investment, environmental, or operational commitments. Scored out of 100 pts: up to 80 pts for price + up to 20 pts for conditions.'},
+ {m:'Public invitation for negotiations',w:'Multi-stage track for flagship SOEs (starting price undisclosed): NDA → Virtual Data Room → non-binding offer (NBO) → binding offer (BO) → negotiations.'},
+ {m:'Competitive dialogue',w:'Used when sale conditions, market requirements, or investment targets are complex; structured bilateral/multilateral dialogue yields binding bids.'},
+ {m:'Stock exchange trading',w:'Public equity sales via IPO/SPO on Tashkent Stock Exchange (TSE) and international venues (e.g., LSE) under the Securities Market Law.'},
+ {m:'Contribution to charter capital',w:'State equity stakes or real estate contributed as the state’s share into a joint venture or corporate charter capital.'},
+ {m:'Lease with subsequent privatization',w:'State institutions leased to private operators with a contractual privatization option; may utilize a “regulatory sandbox” transition regime.'}
+];
+
+D.txStages=[
+ {s:'Planned',m:'Included in a Presidential privatization program (PQ-145, PF-177). No sale notice published yet; bids are not yet accepted.'},
+ {s:'Open for sale',m:'Official sale notice published on Davaktiv.uz & E-auksion.uz at least 30 days before trading starts or application deadline closes.'},
+ {s:'Completed',m:'Winner determined; buyer identity, purchase price, and material terms published within 3 working days (subject to NDA) plus quarterly/annual reports.'}
+];
+
+D.pitchDecks=[
+ {t:'MIIT / UzSAMA Flagship Prospectus — Privatization of State Assets (15 pp)',sub:'Covers 10 TPPs (1,421 ha land), Tashkent City Bank Towers, Technopark (111 ha), 5 flagship hotels, Sherabad Cement, insurance, leasing, auto suppliers & coal.',s:S.miitpdf,go:'t-technopark'},
+ {t:'UzAuto Motors JSC — Investor Pitch Deck (10 pp)',sub:'99.7% stake · $4.1B revenue · $2.4B assets · 16,640 employees · 72 ha Asaka & 40 ha Khorezm plants · Alvarez & Marsal.',s:S.pdfuam,go:'t-uzauto'},
+ {t:'UzAuto Motors Powertrain JSC (UMPT) — Investor Pitch Deck (24 pp)',sub:'100% stake · 304k engine capacity (CSS Prime + B-DOHC) · 16 ha Tashkent plant · $78.1M net profit · GM engine technology.',s:S.pdfumpt,go:'t-umpt'},
+ {t:'Uzagroleasing JSC — Investor Presentation (7 pp)',sub:'97.5% stake · #1 agricultural machinery lessor (12-year 7% leasing terms) · $66.3M income · $315.4M assets · 14 regional branches.',s:S.pdfagl,go:'t-uzagroleasing'},
+ {t:'Uzbekistan GTL LLC — Privatization Goldmine (12 pp)',sub:'100% stake · $3.4B mega-plant on 235.7 ha (Kashkadarya) · $400.3M revenue · $2.3B assets · 3.6 bcm gas → 1.6 Mt synthetic fuels/yr.',s:S.pdfgtl,go:'t-uzgtl'},
+ {t:'Uzmetkombinat JSC — 2025 Steel Giant Unleashed (13 pp)',sub:'91% stake (PQ-145 #28) · $607.3M income · $982.8M assets · $21.8M net profit · 33% domestic steel share · Bekabad.',s:S.pdfumk,go:'t-uzmetkombinat'}
+];
+
+D.portals=[
+ {n:'UzSAMA / Davaktiv Privatization Portal',u:S.davsec[1],d:'Official sale notices, buildings & shares catalog (old.davaktiv.uz/en/stock) · Call center: 1082 · info@davaktiv.uz · Amir Temur Ave 6, Tashkent.'},
+ {n:'Invest Uzbekistan — Official Privatisation Guide (MIIT)',u:S.invguide[1],d:'Law OʻRQ-907 procedures, PQ-145 pipeline, PF-177 payment terms & investor protections · +998 (71) 202-02-10 · uzipa@invest.gov.uz.'},
+ {n:'Invest Uzbekistan — Category 7 Investment Proposals',u:S.invcat7[1],d:'Official catalog of flagship privatization pitch decks hosted on invest.miit.uz.'},
+ {n:'American-Uzbek Business & Investment Council (Window 7)',u:S.usuz7[1],d:'Bilateral US–Uzbekistan privatization window showcasing UzAuto, UMPT, GTL, Uzmetkombinat, Uzagroleasing & state assets.'},
+ {n:'E-Auksion Uzbekistan',u:S.eauk[1],d:'Live electronic bidding platform for state corporate stakes, 1,242 PF-177 properties, and 8,000 ha of non-agricultural land plots.'}
 ];
 
 D.overview={
@@ -52,16 +87,18 @@ D.overview={
 };
 
 D.method=[
- 'Compiled in December 2026 directly from primary official Uzbek legislation — including the full unabridged text and all 13 annexes of <b>Presidential Decree No. PF-177 (28 August 2026)</b> published on Lex.uz (doc 8458324) — alongside UzSAMA (Davaktiv), London Stock Exchange UzNIF listing disclosures, Decree PF-70 / PP-145 schedules, IMF 2026 Article IV, Fitch, S&P Global, U.S. State Dept. 2026 Investment Climate Statement, and reporting by Gazeta.uz, Spot.uz, Interfax, Caspian Post, Times of Central Asia, Fergana Agency, and RFE/RL.',
- '<b>Exact official PF-177 accounting.</b> Regional counts in all 14 oblast panels come directly from PF-177 Annex 1 (84 corporate stakes = 62 in Annex 2 + 22 accelerated in Annex 4; 1,242 properties = 724 Annex 3 + 221 Annex 4 + 191 administrative buildings Annex 5 + 106 NGO properties Annex 5b; totaling 580.83 ha of attached land and 1,273,128 m² of buildings), Annex 7 (6,615.6 ha non-agricultural land by district), Annex 7a (master-planned mahalla lots), Annex 8 (750 ready-made utility lots), and Annex 9 (84 long-unsold lots relisted from 1M UZS).',
+ 'Compiled in December 2026 directly from primary official Uzbek legislation — including the full unabridged text and all 13 annexes of <b>Presidential Decree No. PF-177 (28 August 2026)</b> on Lex.uz (doc 8458324), <b>Presidential Resolution No. PQ-145 (21 April 2025)</b> on Lex.uz (doc 7488164), and <b>Law No. OʻRQ-907 "On Privatization of State Property"</b> (Lex.uz doc 6800650) — combined with six downloadable official investor pitch books published by the Ministry of Investment, Industry and Trade (MIIT / Invest Uzbekistan / us-uz.gov.uz), UzSAMA (Davaktiv), London Stock Exchange UzNIF listing disclosures, IMF 2026 Article IV, Fitch, S&P Global, U.S. State Dept. 2026 Investment Climate Statement, and independent reporting by Gazeta.uz, Spot.uz, Interfax, Caspian Post, Times of Central Asia, Fergana Agency, and RFE/RL.',
+ '<b>Exact official PF-177 accounting & MIIT land banks.</b> Regional counts in all 14 oblast panels come directly from PF-177 Annex 1 (84 corporate stakes = 62 in Annex 2 + 22 accelerated in Annex 4; 1,242 properties = 724 Annex 3 + 221 Annex 4 + 191 administrative buildings Annex 5 + 106 NGO properties Annex 5b; totaling 580.83 ha of attached land and 1,273,128 m² of buildings), Annex 7 (6,615.6 ha non-agricultural land by district), Annex 7a (master-planned mahalla lots), Annex 8 (750 ready-made utility lots), and Annex 9 (84 long-unsold lots relisted from 1M UZS). Facility land areas for the 10 thermal power plants (1,420.8 ha and 1,062,570 m² combined), Technopark (110.7 ha), Uzbekistan GTL (235.7 ha), Tashkent City bank towers (229,123 m²), and flagship hospitality assets come directly from official MIIT investor prospectuses.',
  '<b>Official table discrepancy noted transparently.</b> In PF-177 Annex 7a on Lex.uz, the headline summary row states 2,200 lots totaling 1,384.3 ha (making 6,615.6 + 1,384.3 = 7,999.9 ha, reported as ~8,000 ha), while summing the published regional line items yields 2,204 lots totaling 1,350.4 ha (a 33.9 ha official clerical gap). Regional panels display the exact summed line items while national KPIs report the official ~8,000 ha decree headline.',
- '<b>Geographic placement & footprints.</b> Industrial plants, power stations, resorts, and headquarters are placed at their mapped facility or district coordinates; multi-site bundles (such as the 15 Tashkent bazaars or Fergana Valley market cluster) sit on their primary commercial hub and list every individual entity & STIR ID inside the dossier and PF-177 registry tab. Dashed emerald circles on land markers scale logarithmically with land area (hectares). Markers that overlap at national zoom nudge apart cleanly and return to their true coordinates as you zoom in.',
- '<b>What is not individually pinned.</b> All 1,242 individual real estate buildings (many of which are small rural mahalla offices or garages under 0.1 ha) and all 2,950+ district land lots are aggregated into exact regional profiles on the clickable 14-region map layer, while the largest mega-parcels (10–365,000 ha) and all 84 PF-177 corporate stakes are individually searchable.',
- '<b>Disclaimer.</b> This is an independent open-source research atlas. Valuation figures marked indicative or "not published" reflect the absence of public UzSAMA starting appraisals prior to E-auksion lot publication. Always verify live bidding status, encumbrances, and cadastral boundaries directly on E-auksion.uz and Davaktiv.uz before making investment decisions.'
+ '<b>Geographic placement & footprints.</b> Industrial plants, power stations, resorts, bank skyscrapers, and headquarters are placed at their mapped facility or district coordinates; multi-site bundles (such as the 15 Tashkent bazaars or Fergana Valley market cluster) sit on their primary commercial hub and list every individual entity & STIR ID inside the dossier and PF-177 registry tab. Dashed emerald circles on land markers scale logarithmically with land area (hectares). Markers that overlap at national zoom nudge apart cleanly and return to their true coordinates as you zoom in.',
+ '<b>What is not individually pinned.</b> All 1,242 individual real estate buildings (many of which are small rural mahalla offices or garages under 0.1 ha) and all 2,950+ district land lots are aggregated into exact regional profiles on the clickable 14-region map layer, while the largest mega-parcels (10–365,000 ha), flagship commercial towers/hotels, all PQ-145 SOEs, and all 84 PF-177 corporate stakes are individually searchable.',
+ '<b>Disclaimer.</b> This is an independent open-source research atlas. Valuation figures marked indicative or "not published" reflect the absence of public UzSAMA starting appraisals prior to E-auksion lot publication. Per Law OʻRQ-907, an asset is only open for bidding once UzSAMA publishes a formal sale notice (minimum 30 days prior to auction). Always verify live bidding status, encumbrances, and cadastral boundaries directly on E-auksion.uz and Davaktiv.uz (Call Center 1082) before making investment decisions.'
 ];
 
 D.sources=[
- S.lex177,S.gov177,S.dav,S.eauk,S.casp177,S.tca177,S.gaz177,S.spot177,S.ifx177,S.pac177,
+ S.lex177,S.lex145,S.law907,S.gov177,S.davsec,S.invguide,S.invcat7,S.usuz7,
+ S.miitpdf,S.pdfuam,S.pdfumpt,S.pdfagl,S.pdfgtl,S.pdfumk,
+ S.dav,S.eauk,S.casp177,S.tca177,S.gaz177,S.spot177,S.ifx177,S.pac177,
  S.lse,S.cleary,S.uznif,S.cappa70,S.ipo12,S.nmmc,S.uzauto,S.fitch,S.spbank,S.mobiuz,
  S.samauto,S.humo,S.saneg1,S.saneg2,S.saneg3,S.uzpost,S.seabr,S.newtash,S.syrd,S.tot55,
  S.rferl,S.ics26,S.imf26,S.wb,S.ebrd,S.geob,S.ne

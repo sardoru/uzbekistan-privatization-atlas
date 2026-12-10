@@ -381,45 +381,63 @@ D.entities=[
  risks:['Part of national shift from state-owned road maintenance units to private contracting.'],
  approx:'Placed at Karshi, Kashkadarya Region.',src:[S.lex177]},
 
-/* ==================== TRACK 2: PF-70 / PP-145 STRATEGIC INTERNATIONAL TENDERS & 10 TPPs ==================== */
-{id:'t-uzauto',name:'UzAuto Motors & UzAuto Motors Powertrain',short:'UzAuto Motors',alt:'99.7% UzAuto Motors (Asaka) & 100% Powertrain (Tashkent) · Alvarez & Marsal',
+/* ==================== TRACK 2: PF-70 / PQ-145 STRATEGIC INTERNATIONAL TENDERS & 10 TPPs ==================== */
+{id:'t-uzauto',name:'UzAuto Motors JSC',short:'UzAuto Motors',alt:'99.7% state stake · $4.1B revenue · $2.4B assets · Asaka (72 ha) & Pitnak (40 ha) plants',
  lat:40.642,lon:72.238,region:'Andijan',regId:'reg-andijan',track:'pf70',sector:'industry',kind:'corp',
- pct:99.7,valM:1200,valTxt:'Multi-hundred-million $ flagship auto tender',status:'PF-70 / PP-145 · Open International Tender Prep',
- decree:'PF-70 (21 Apr 2025) & PP-145 · UzSAMA',
+ pct:99.7,ha:112,valM:2400,valTxt:'$4.1B net rev · $2.4B assets · 500k cap.',status:'PQ-145 #2 · Open International Tender Prep',
+ decree:'PQ-145 (21 Apr 2025) #2 & PF-70 · UzAvtosanoat / UzSAMA',
+ deck:S.pdfuam,
  facts:[
-  ['State stakes offered','99.7% of UzAuto Motors JSC (Asaka assembly plant, ~400k vehicles/yr capacity) and 100% of UzAuto Motors Powertrain JSC (Tashkent engine plant).'],
-  ['Advisor','Alvarez & Marsal retained by UzSAMA for financial & operational due diligence.'],
-  ['General Motors clause','Officials confirmed an open international competitive tender with NO preferential or priority rights for General Motors; the existing GM alliance agreement expires in 2027.'],
-  ['Bidder interest','Reported interest from US, South Korean, and Chinese automotive groups amid growing domestic EV competition (BYD Jizzakh, ADM Jizzakh).'],
-  ['Associated industrial land','Major integrated stamping, welding, paint & assembly campus in Asaka (Andijan), plus Pitnak (Khorezm) plant and Tashkent powertrain campus.']
+  ['State stake offered','99.7% of UzAuto Motors JSC via UzAvtosanoat (PQ-145 target: consultant Q4 2025, public tender Q1 2026). Separate 100% tender for UzAuto Motors Powertrain in Tashkent.'],
+  ['Official MIIT financials','Net Revenue: $4.1 billion · Total Assets: $2.4 billion · Authorized Capital: $104 million · Workforce: 16,640 employees (12,465 Andijan, 3,567 Tashkent, 608 Khorezm).'],
+  ['Manufacturing & land','Asaka main plant: 72 ha / 192,000 m² (350,000 vehicles/yr; 3 press shops, 3 welding shops, paint & GA). Khorezm (Pitnak) plant: 40 ha / 16,000 m² (150,000 vehicles/yr). Plus 5,000 m² R&D center (125 engineers, 6 labs).'],
+  ['Output & export reach','10 models (Cobalt, Onix, Tracker, Damas, Labo, Malibu, Captiva, Equinox, Traverse, Tahoe); 410k–460k/yr output targeting 1M vehicles by 2030; 38 CIS dealerships & SKD/CKD assembly in Kazakhstan, Azerbaijan & Kyrgyzstan.'],
+  ['Advisor & GM clause','Alvarez & Marsal conducting due diligence; officials confirmed NO preferential priority rights for General Motors (GM alliance expires 2027).']
  ],
  risks:[
   'Post-2027 GM licensing/platform transition is the central valuation risk: buyers must secure replacement platforms or renew GM IP.',
   'Tariff protection has historically shielded UzAuto\'s margins; Uzbekistan\'s pending WTO accession will progressively lower import barriers.'
  ],
- approx:'Placed at the main UzAuto Motors assembly complex in Asaka, Andijan Region.',src:[S.uzauto,S.cappa70]},
+ approx:'Placed at the main UzAuto Motors assembly complex (72 ha) in Asaka, Andijan Region.',src:[S.pdfuam,S.miitpdf,S.lex145,S.uzauto,S.usuz7]},
 
-{id:'t-uzgtl',name:'Uzbekistan GTL LLC',short:'Uzbekistan GTL',alt:'$3.42B synthetic fuel complex · Guzar / Shurtan · 100% pipeline',
- lat:38.528,lon:65.792,region:'Kashkadarya',regId:'reg-kashkadarya',track:'pf70',sector:'energy',kind:'corp',
- pct:100,ha:135,valM:1500,valTxt:'$3.42B build cost; debt cleanup underway',status:'PF-70 / PP-145 · Audit & Restructuring',
- decree:'PF-70 (21 Apr 2025) & PP-145 · Uzbekneftegaz',
+{id:'t-umpt',name:'UzAuto Motors Powertrain JSC (UMPT)',short:'UzAuto Powertrain',alt:'100% state stake · $361.5M income · $280M assets · 415,000 engines/yr',
+ lat:41.228,lon:69.218,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'industry',kind:'corp',
+ pct:100,valM:280,valTxt:'$361.5M income · $280M assets · 415k engines/yr',status:'PQ-145 #3 · Open International Tender',
+ decree:'PQ-145 (21 Apr 2025) #3 & PF-70 · UzAvtosanoat / UzSAMA',
+ deck:S.pdfumpt,
  facts:[
-  ['State stake offered','100% of Uzbekistan GTL LLC (built at $3.42B using Sasol/Haldor Topsoe/Chevron tech, producing Euro-6 synthetic diesel, jet fuel & naphtha from Shurtan gas).'],
-  ['Associated land','~135-hectare fenced mega-industrial complex adjacent to Shurtan Gas Chemical Complex in Guzar district, Kashkadarya.'],
-  ['Status (2026)','UzSAMA drafted privatization/IPO concepts and initiated audits, but heavy project-finance debt restructuring and feed-gas supply guarantees take priority ahead of binding bids.']
+  ['State stake offered','100% via UzAvtosanoat (PQ-145 schedule: consultant Q3 2025, public tender Q4 2025 onward).'],
+  ['Official MIIT financials','Annual Income: $361.5 million · Total Assets: $280 million · Charter Capital: $10.8 million · Workforce: 1,300 employees.'],
+  ['Products & capacity','415,000 automotive engines per year — 1.5L BDOHC (Cobalt) and 1.2L CSS Prime turbocharged (Onix, Tracker 2); opened Nov 2011 as GM Powertrain Uzbekistan, surpassed 1,000,000th engine in July 2020.']
  ],
  risks:[
-  'Feedstock risk: Uzbekistan\'s natural gas output dropped 16.4% YoY in Jan–Sep 2026, squeezing gas allocation to GTL and gas-chemical plants.',
-  'Heavy legacy debt service to Chinese, Korean, and Russian lenders must be restructured before international private equity or strategic oil majors bid.'
+  'Tightly integrated single-anchor customer dependency on UzAuto Motors assembly volumes and GM engine licensing post-2027.'
  ],
- approx:'Placed directly at the Uzbekistan GTL plant site near Shurtan, Guzar district, Kashkadarya.',src:[S.cappa70,S.dav]},
+ approx:'Placed at UzAuto Motors Powertrain plant, Sergeli industrial zone, Tashkent.',src:[S.pdfumpt,S.miitpdf,S.lex145,S.uzauto,S.usuz7]},
+
+{id:'t-uzgtl',name:'Uzbekistan GTL LLC',short:'Uzbekistan GTL',alt:'100% state stake · 235.7 ha site · $400.3M net rev · $2.3B assets · 1.6 Mt/yr fuel',
+ lat:38.528,lon:65.792,region:'Kashkadarya',regId:'reg-kashkadarya',track:'pf70',sector:'energy',kind:'corp',
+ pct:100,ha:235.7,valM:2300,valTxt:'$400.3M rev · $2.3B assets · 235.7 ha',status:'PQ-145 #6 · Audit & Debt Restructuring',
+ decree:'PQ-145 (21 Apr 2025) #6 & PF-70 · Uzbekneftegaz',
+ deck:S.pdfgtl,
+ facts:[
+  ['State stake offered','100% of Uzbekistan GTL LLC via Uzbekneftegaz (PQ-145 schedule: consultant Q3 2025, public sale announcement Q2 2026).'],
+  ['Official MIIT financials','Net Revenue: $400.3 million · Total Assets: $2.3 billion (original $3.42B build with Sasol / Haldor Topsoe / Chevron Fischer-Tropsch trains).'],
+  ['Associated land & capacity','235.7-hectare fully integrated industrial site adjacent to Shurtan; 3.6 bcm/yr gas intake producing 1.6 million tonnes/yr of Euro-6 synthetic diesel, aviation kerosene & naphtha (MIIT deck highlights $80–120/t export premium to Turkey & Balkans + 6% CAGR air-cargo kerosene growth).'],
+  ['Status (2026)','UzSAMA drafted privatization/IPO concepts and audits; legacy project-finance debt restructuring and feed-gas guarantees remain gating milestones.']
+ ],
+ risks:[
+  'Feedstock risk: Uzbekistan\'s natural gas output dropped 16.4% YoY in Jan–Sep 2026, squeezing the 3.6 bcm/yr gas allocation to GTL.',
+  'Heavy legacy debt service to Chinese, Korean, and Russian lenders must be restructured before international strategic oil majors bid.'
+ ],
+ approx:'Placed directly at the 235.7 ha Uzbekistan GTL plant site near Shurtan, Guzar district, Kashkadarya.',src:[S.pdfgtl,S.miitpdf,S.lex145,S.usuz7,S.cappa70]},
 
 {id:'t-navoiyazot',name:'Navoiyazot JSC',short:'Navoiyazot',alt:'75% state stake · Uzbekistan\'s largest chemical & fertilizer complex',
  lat:40.092,lon:65.324,region:'Navoi',regId:'reg-navoi',track:'pf70',sector:'agro',kind:'corp',
- pct:75,ha:300,valM:650,valTxt:'Not published (mega-chemical complex)',status:'PF-70 / PP-145 · Balance-Sheet Cleanup',
- decree:'PF-70 (21 Apr 2025) & PP-145 · Uzkimyosanoat',
+ pct:75,ha:300,valM:650,valTxt:'75% stake (separate PQ-145 schedule)',status:'PQ-145 #29 · Balance-Sheet Cleanup',
+ decree:'PQ-145 (21 Apr 2025) #29 & PF-70 · Ministry of Economy & Finance',
  facts:[
-  ['State stake offered','75% state stake earmarked for international competitive auction (supported by World Bank/ADB reform frameworks).'],
+  ['State stake offered','75% state stake earmarked for international competitive sale under a separate Cabinet/UzSAMA schedule (PQ-145 item #29).'],
   ['Industrial profile','Flagship producer of ammonia, urea, PVC, caustic soda, and nitric acid — backed by recent $1.7B+ Chinese & Japanese modernization lines.'],
   ['Pre-sale prep','UzSAMA is stripping non-core social/auxiliary assets and legacy debts to form a "clean asset" package before opening international bidding.']
  ],
@@ -427,11 +445,11 @@ D.entities=[
   'Gas feedstock pricing and winter supply curtailments directly govern fertilizer & PVC plant margins.',
   'Large legacy environmental & Soviet-era equipment liabilities on older production lines.'
  ],
- approx:'Placed at Navoiyazot industrial zone on the western edge of Navoi city.',src:[S.cappa70,S.dav]},
+ approx:'Placed at Navoiyazot industrial zone on the western edge of Navoi city.',src:[S.lex145,S.invguide,S.cappa70,S.dav]},
 
 {id:'t-dehkanabad',name:'Dehkanabad Potash Plant',short:'Dehkanabad Potash',alt:'Деҳқонобод калий заводи · 100% strategic chemical divestment',
  lat:38.352,lon:66.480,region:'Kashkadarya',regId:'reg-kashkadarya',track:'pf70',sector:'agro',kind:'corp',
- pct:100,valM:240,valTxt:'Not published (sole Central Asian potash mine)',status:'PF-70 / PP-145 · Financial Restructuring',
+ pct:100,valM:240,valTxt:'Sole Central Asian potash mine',status:'PF-70 · Financial Restructuring',
  decree:'PF-70 (21 Apr 2025) · Uzkimyosanoat / UzSAMA',
  facts:[
   ['State stake offered','100% targeted for international strategic investor tender.'],
@@ -441,16 +459,175 @@ D.entities=[
  risks:['Remote mountain logistics and prior stalled privatization cycles; sensitive to global potash price swings.'],
  approx:'Placed at Dehkanabad Potash Plant site, Dehkanabad district, Kashkadarya.',src:[S.cappa70,S.dav]},
 
-{id:'t-uzmetkombinat',name:'Uzmetkombinat (Uzbek Metallurgical Plant)',short:'Uzmetkombinat',alt:'Ўзметкомбинат · Bekabad steel giant · Strategic equity / capital market track',
+{id:'t-uzmetkombinat',name:'Uzmetkombinat JSC (Uzbek Metallurgical Plant)',short:'Uzmetkombinat (91%)',alt:'91% state stake (PQ-145 #28) · $607.3M income · $982.8M assets · $21.8M net profit',
  lat:40.218,lon:69.270,region:'Tashkent Region',regId:'reg-tashkent-region',track:'pf70',sector:'industry',kind:'corp',
- pct:25,valM:480,valTxt:'TSE-listed flagship steelmaker',status:'Strategic Transformation & Equity Pipeline',
- decree:'Strategy Uzbekistan-2030 · Capital Markets Track',
+ pct:91,valM:983,valTxt:'$607.3M income · $982.8M assets · 91% stake',status:'PQ-145 #28 · International Open Sale',
+ decree:'PQ-145 (21 Apr 2025) #28 · Ministry of Economy & Finance',
+ deck:S.pdfumk,
  facts:[
-  ['Asset profile','Central Asia\'s largest ferrous steel producer (Bekabad, Tashkent Region), expanding hot-rolled flat-steel casting & rolling complex (~1M+ t/yr steel).'],
-  ['Privatization track','Listed on Tashkent Stock Exchange (UZMK); positioned for strategic institutional investment / secondary offering following international IFRS & governance upgrades.']
+  ['State stake offered','91% controlling state stake via Ministry of Economy & Finance (PQ-145 Annex 2 directed open international sale launch from March 2026 following pre-sale restructuring).'],
+  ['Official MIIT financials','Annual Income: $607.3 million · Total Assets: $982.8 million · Net Profit: $21.8 million.'],
+  ['Market dominance','Supplies ~33% of Uzbekistan\'s domestic steel demand (14% exports) via low-cost Electric-Arc Furnace (EAF) production backed by a captive domestic scrap collection network and Uzbekistan\'s state ban on ferrous scrap exports.'],
+  ['Product mix','Long rolled products, rebar, steel grinding balls, non-ferrous metals, enameled cookware, ferroalloys, plus new hot-rolled flat-steel casting & rolling expansion.']
  ],
- risks:['High power intensity and scrap-metal supply constraints; historically subject to state pricing mandates for domestic rebar.'],
- approx:'Placed directly at Uzmetkombinat industrial site, Bekabad, Tashkent Region.',src:[S.cappa70,S.ipo12]},
+ risks:[
+  'High power intensity; profitability heavily benefits from Uzbekistan\'s domestic scrap export ban (a policy sensitivity under WTO accession talks).'
+ ],
+ approx:'Placed directly at Uzmetkombinat industrial complex, Bekabad, Tashkent Region.',src:[S.pdfumk,S.miitpdf,S.lex145,S.usuz7,S.invguide]},
+
+{id:'t-uzagroleasing',name:'Uzagroleasing JSC',short:'Uzagroleasing (97.5%)',alt:'97.5% state stake (PQ-145 #22) · $340.4M assets · $251.8M leasing portfolio · >70% agro share',
+ lat:41.324,lon:69.272,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'finance',kind:'corp',
+ pct:97.5,valM:340,valTxt:'$25M income · $340.4M assets · $251.8M book',status:'PQ-145 #22 · Open International Sale',
+ decree:'PQ-145 (21 Apr 2025) #22 · UzSAMA',
+ deck:S.pdfagl,
+ facts:[
+  ['State stake offered','97.5% via UzSAMA (PQ-145 schedule: consultant Q2 2025, public sale Q1 2026).'],
+  ['Official MIIT financials','Income: $25.0 million · Total Assets: $340.4 million · Leasing Portfolio: $251.8 million · Authorized Capital: $30.1 million (recapitalized by $25M under PD-198 & PD-78).'],
+  ['Market leadership','>24% of Uzbekistan\'s entire leasing market and >70% share of agricultural machinery leasing; 13 regional branches nationwide, 275+ staff; delivered 7,352 units ($193M) in 10M 2024 targeting 11,000 machines (~4.1T UZS) in 2025.'],
+  ['Funding partners','All prior litigation closed and bonds repaid; active financing ties with World Bank, EBRD, ADB, IFC, IDB, JICA, KDB, and China Eximbank.']
+ ],
+ risks:[
+  'Heavily reliant on subsidized 10-year agricultural machinery credit lines and state farmer-support budgets; private buyer must navigate transition to commercial lease spreads.'
+ ],
+ approx:'Placed at Uzagroleasing headquarters, Abay / Shaykhantahur district, Tashkent.',src:[S.pdfagl,S.miitpdf,S.lex145,S.usuz7,S.invcat7]},
+
+{id:'t-uzbekleasing',name:'Uzbek Leasing International JV JSC',short:'Uzbek Leasing (45.5%)',alt:'45.5% state stake (PQ-145 #21) · $22.2M income · $87.7M assets · $54.1M portfolio',
+ lat:41.335,lon:69.286,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'finance',kind:'corp',
+ pct:45.5,valM:88,valTxt:'$22.2M income · $87.7M assets · 45.5% stake',status:'PQ-145 #21 · Open International Sale',
+ decree:'PQ-145 (21 Apr 2025) #21 · National Bank of Uzbekistan (NBU)',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','45.5% state stake held via National Bank of Uzbekistan (NBU / O\'zmilliybank) — PQ-145 public sale window from Q1 2026.'],
+  ['Official MIIT financials','Income: $22.2 million · Total Assets: $87.7 million · Leasing Portfolio: $54.1 million · Authorized Capital: $1.3 million.'],
+  ['Profile','Uzbekistan\'s oldest commercial SME & equipment leasing joint venture (co-founded with international DFI/banking partners including Maybank & Uzbek-Oman).']
+ ],
+ risks:['Minority 45.5% stake subject to existing JV co-shareholder rights; strong ROE relative to small charter capital.'],
+ approx:'Placed at Uzbek Leasing International HQ, Amir Temur Ave. 88A, Yunusabad, Tashkent.',src:[S.miitpdf,S.lex145,S.invguide]},
+
+{id:'t-sqb-ins',name:'SQB Insurance JSC',short:'SQB Insurance',alt:'100% state stake · $6.4M income · $31.9M assets · $17M premiums · SQB divestment',
+ lat:41.320,lon:69.290,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'finance',kind:'corp',
+ pct:100,valM:32,valTxt:'$6.4M income · $31.9M assets · $17M prem.',status:'MIIT Prospectus · 100% Bank Non-Core Exit',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 3) · SQB',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','100% general insurance subsidiary divested by SQB (Sanoat Qurilish Bank) as part of pre-privatization balance-sheet cleanup.'],
+  ['Official MIIT financials','Income: $6.4 million · Total Assets: $31.9 million · Insurance Premiums: $17.0 million · Authorized Capital: $4.9 million.']
+ ],
+ risks:['Bancassurance revenue durability depends on post-sale distribution agreement with SQB.'],
+ approx:'Placed near SQB headquarters, Yunusabad, Tashkent.',src:[S.miitpdf]},
+
+{id:'t-technopark',name:'Technopark LLC (Tashkent Industrial Hub)',short:'Technopark (110.7 ha)',alt:'100% stake (PQ-145 #20) · 110.7 ha land · 380,200 m² bldgs · $206.4M income · 14+ plants',
+ lat:41.298,lon:69.342,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'industry',kind:'corp',
+ pct:100,ha:110.7,valM:350,valTxt:'$206.4M income · 110.7 ha · 380k m²',status:'PQ-145 #20 · 100% Public Sale',
+ decree:'PQ-145 (21 Apr 2025) #20 · Tashkent City Hokimiyat',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','100% via Tashkent City Hokimiyat (PQ-145 schedule: consultant Q3 2025, public sale announcement Q1 2026).'],
+  ['Official MIIT scale','Land plot area: 110.7 hectares (former TAPOiCh aircraft plant site, Yashnabad) · Buildings & structures: 380,200 m² · Annual Income: $206.4 million.'],
+  ['Hosted manufacturing','Industrial management hub hosting 14+ high-tech factories producing smart gas/water meters (Osten), elevators & escalators, commercial refrigerators, industrial HVAC, pumps, and copper pipes.']
+ ],
+ risks:[
+  'Massive prime urban-industrial real estate campus inside Tashkent; buyer must balance ongoing tenant lease/manufacturing commitments against industrial redevelopment potential.'
+ ],
+ approx:'Placed directly at Technopark LLC (former TAPOiCh industrial campus), Yashnabad, Tashkent.',src:[S.miitpdf,S.lex145,S.invguide]},
+
+{id:'t-sherabad-cem',name:'Sherabad Cement Plant LLC',short:'Sherabad Cement (100%)',alt:'100% stake (PQ-145 #24) · Carved out of AMMC · $16.4M net income · $109M assets',
+ lat:37.672,lon:67.015,region:'Surkhandarya',regId:'reg-surkhandarya',track:'pf70',sector:'industry',kind:'corp',
+ pct:100,valM:140,valTxt:'$16.4M net income · $109M assets',status:'PQ-145 #24 · 100% Public Sale',
+ decree:'PQ-145 (21 Apr 2025) #24 & Annex 2 · Carved out of AMMC',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','100% of Sherabad Cement Plant LLC — spun off from Almalyk MMC (AMMC) and transferred to UzSAMA under PQ-145 Annex 2 to clean AMMC ahead of its IPO.'],
+  ['Official MIIT financials','Net Income: $16.4 million · Total Assets: $109.0 million · Charter Capital: $109.1 million.'],
+  ['Capacity & geography','Modern dry-process cement plant (~1.5M t/yr capacity) in Sherabad district, Surkhandarya — ideally positioned for southern Uzbekistan infrastructure and cross-border Afghan reconstruction exports.']
+ ],
+ risks:['Intense nationwide cement oversupply following 2023–2025 private Chinese-backed kiln additions; exposed to gas/coal kiln fuel costs.'],
+ approx:'Placed at Sherabad Cement Plant site, Sherabad district, Surkhandarya.',src:[S.miitpdf,S.lex145,S.invguide]},
+
+{id:'t-shargun',name:'Sharg\'unko\'mir JSC (Shargun Coal)',short:'Shargun Coal (99.9%)',alt:'99.93% state stake (PQ-145 #27) · Modernized high-grade underground coal mine',
+ lat:38.545,lon:67.942,region:'Surkhandarya',regId:'reg-surkhandarya',track:'pf70',sector:'energy',kind:'corp',
+ pct:99.93,valM:120,valTxt:'99.93% modernized coal mine (PQ-145 #27)',status:'PQ-145 #27 · 99.93% Public Sale',
+ decree:'PQ-145 (21 Apr 2025) #27 · UzSAMA',
+ facts:[
+  ['State stake offered','99.93% via UzSAMA (PQ-145 schedule: consultant Q2 2025, public sale Q4 2025 onward).'],
+  ['Asset profile','Flagship modernized bituminous coal mine in Sariosiyo district, Surkhandarya (~900k t/yr modernized mechanized longwall capacity funded via Chinese Eximbank), producing high-calorific coal for power plants, cement kilns, and industry.']
+ ],
+ risks:['Coal ESG financing limits Western lenders; heavy legacy modernization loan servicing and rugged mountain rail logistics.'],
+ approx:'Placed at Shargun mining town, Sariosiyo district, Surkhandarya.',src:[S.lex145,S.invguide]},
+
+{id:'t-baysunkumir',name:'Baysunkumir LLC (Boysun Coal Deposit)',short:'Baysunkumir Coal',alt:'100% state stake · 20.3M tonnes reserves (6,500–7,000 kcal/kg) · Surkhandarya',
+ lat:38.206,lon:67.202,region:'Surkhandarya',regId:'reg-surkhandarya',track:'pf70',sector:'energy',kind:'corp',
+ pct:100,valM:45,valTxt:'20.3M t reserves · 6,500–7,000 kcal/kg',status:'MIIT Prospectus · 100% Coal Mine Sale',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 11)',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','100% LLC stake offered in MIIT official privatization book.'],
+  ['Reserves & quality','12.9 million tonnes Category B+C1 reserves plus 7.4 million tonnes Category C2 reserves (20.3M tonnes total); high calorific value of 6,500–7,000 kcal/kg, 0–200 mm fraction; current capacity 25,000 t/yr with steep expansion upside.']
+ ],
+ risks:['Early-scale output (25k t/yr) requires greenfield/brownfield mining capex and mountain haulage infrastructure.'],
+ approx:'Placed at Boysun coal mining area, Surkhandarya Region.',src:[S.miitpdf]},
+
+{id:'t-infra-const',name:'Uzsuvqurilish (100%), Yo\'lqurilish (100%) & O\'zbekgidroenergoqurilish (96.7%)',short:'3 National Infra Builders',alt:'PQ-145 #7, #25, #26 · 46 regional water branches ($22.4M rev) · Roads & Hydro construction',
+ lat:41.300,lon:69.250,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'industry',kind:'corp',
+ pct:100,valM:130,valTxt:'3 national EPC holdings ($45.7M+ water assets)',status:'PQ-145 #7, #25, #26 · Public Sales',
+ decree:'PQ-145 (21 Apr 2025) #7, #25, #26 · UzSAMA & Uzbekhydroenergo',
+ deck:S.miitpdf,
+ facts:[
+  ['Uzsuvqurilish JSC (100%, PQ-145 #26)','National water & irrigation infrastructure builder — Net Revenue $22.4M, Assets $45.7M, Charter Capital $17.2M, operating 46 branches across all regions and 14 production divisions.'],
+  ['Yo\'lqurilish JSC (100%, PQ-145 #25)','National highway & road construction holding divested via UzSAMA alongside PF-177\'s 7 regional road-maintenance units.'],
+  ['O\'zbekgidroenergoqurilish JSC (96.7%, PQ-145 #7)','Hydroelectric dam, tunnel, and power-station construction arm spun off by Uzbekhydroenergo.']
+ ],
+ risks:['Public-works contractors depend on state budget CapEx cycles and timely Treasury receivables settlement.'],
+ approx:'Placed at central Tashkent engineering headquarters corridor.',src:[S.miitpdf,S.lex145,S.invguide]},
+
+{id:'t-gas-epc',name:'Transgazmaxsusqurilish (77.6%), Maxsusenergogaz (41%) & 93-Maxsus Trest',short:'Gas Pipeline EPC Trio',alt:'PQ-145 #8 & #9 · Pipeline capital repair ($13.1M net income, $22.7M assets, 16 branches)',
+ lat:41.284,lon:69.290,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'energy',kind:'corp',
+ pct:77.6,valM:55,valTxt:'$13.1M net income · 16 branches',status:'PQ-145 #8 & #9 · Public Sales',
+ decree:'PQ-145 (21 Apr 2025) #8 & #9 · Uztransgaz & Uzbekneftegaz',
+ deck:S.miitpdf,
+ facts:[
+  ['Transgazmaxsusqurilish JSC (77.6%, PQ-145 #8)','Divested by Uztransgaz; specializes in trunk gas pipeline construction and capital repair (MIIT prospectus reports Net Income $13.1M, Assets $22.7M, 16 regional branches).'],
+  ['Maxsusenergogaz JSC (41%, PQ-145 #9)','Divested by Uzbekneftegaz; oil & gas electrical/energy maintenance contractor.'],
+  ['93-Maxsus Trest (MIIT Slide 12)','Construction & installation company with 8 divisions and 969 m² Tashkent HQ (Assets $1.1M).']
+ ],
+ risks:['High demand from Uzbekistan\'s $470M+ northern gas import upgrades and leak repairs, but concentrated customer risk with Uztransgaz & Uzbekneftegaz.'],
+ approx:'Placed in Mirabad / Yashnabad industrial EPC district, Tashkent.',src:[S.miitpdf,S.lex145,S.invguide]},
+
+{id:'t-uzsungwoo',name:'UzSungwoo LLC (Fergana Auto Stamping)',short:'UzSungwoo (50%)',alt:'50% state stake · $96.7M income · $45.3M assets · Charter $14M · Fergana',
+ lat:40.386,lon:71.756,region:'Fergana',regId:'reg-fergana',track:'pf70',sector:'industry',kind:'corp',
+ pct:50,valM:95,valTxt:'$96.7M income · $45.3M assets · 50% JV',status:'MIIT Prospectus · Auto Parts Divestment',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 4) · UzAvtosanoat',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','50% state JV stake in UzSungwoo LLC (Uzbek-Korean automotive body-stamping & welded metal components supplier to UzAuto Motors).'],
+  ['Official MIIT financials','Annual Income: $96.7 million · Total Assets: $45.3 million · Charter Capital: $14.0 million.']
+ ],
+ risks:['Revenue closely linked to UzAuto Motors\' Asaka assembly schedules and Korean partner Sungwoo Hitech rights.'],
+ approx:'Placed at UzSungwoo plant, Fergana industrial zone.',src:[S.miitpdf]},
+
+{id:'t-uzchasys',name:'Uz Chasys LLC (Namangan Auto Lighting)',short:'Uz Chasys (70%)',alt:'70% state stake · $49.7M income · $26.7M assets · Polymer automotive headlights',
+ lat:40.985,lon:71.612,region:'Namangan',regId:'reg-namangan',track:'pf70',sector:'industry',kind:'corp',
+ pct:70,valM:50,valTxt:'$49.7M income · $26.7M assets · 70% stake',status:'MIIT Prospectus · Auto Parts Divestment',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 5) · UzAvtosanoat',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','70% controlling stake in Uz Chasys LLC (Namangan) — Uzbekistan\'s primary manufacturer of automotive headlights and polymer taillights.'],
+  ['Official MIIT financials','Annual Income: $49.7 million · Total Assets: $26.7 million · Charter Capital: $6.5 million.']
+ ],
+ risks:['High return on assets ($49.7M income on $26.7M assets); diversifying beyond Chevrolet/GM models to new BYD/Kia/Chery assemblers is key upside.'],
+ approx:'Placed at Namangan industrial zone, Namangan Region.',src:[S.miitpdf]},
+
+{id:'t-avtoclimate',name:'Avto Climate Control LLC (Andijan Auto HVAC)',short:'Avto Climate Control',alt:'100% state stake · $70.8M income · $26.6M assets · Automotive HVAC systems',
+ lat:40.768,lon:72.302,region:'Andijan',regId:'reg-andijan',track:'pf70',sector:'industry',kind:'corp',
+ pct:100,valM:70,valTxt:'$70.8M income · $26.6M assets · 100% stake',status:'MIIT Prospectus · Auto Parts Divestment',
+ decree:'MIIT / UzSAMA Privatization Prospectus (Slide 5) · UzAvtosanoat',
+ deck:S.miitpdf,
+ facts:[
+  ['State stake offered','100% stake in Avto Climate Control LLC (Andijan) — manufactures automotive heating, ventilation, and air-conditioning (HVAC) modules and radiators.'],
+  ['Official MIIT financials','Annual Income: $70.8 million · Total Assets: $26.6 million · Charter Capital: $7.0 million.']
+ ],
+ risks:['Strong turnover-to-asset ratio; sits 15 km from UzAuto Motors\' Asaka assembly hub.'],
+ approx:'Placed at Andijan automotive supplier belt, Andijan Region.',src:[S.miitpdf]},
 
 {id:'t-asakabank',name:'Asakabank JSCB',short:'Asakabank',alt:'Асакабанк · UZS 1.2T recapitalization & planned ~15% EBRD stake',
  lat:41.299,lon:69.274,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'finance',kind:'corp',
@@ -458,43 +635,47 @@ D.entities=[
  decree:'Bank Privatization Strategy (2025–2027) · MEF',
  facts:[
   ['Privatization bridge','Ministry of Economy & Finance injected UZS 1.2 trillion (~$95M) in fresh capital; EBRD is preparing a ~15% minority equity entry via capital increase as the institutional anchor before full majority sale.'],
-  ['Balance-sheet cleanup','Divesting non-core agro/industrial subsidiaries (e.g., Sayxun Tomorqa Export 100% in PF-177 Annex 2) and working down auto-sector and legacy NPLs.']
+  ['Balance-sheet cleanup','Divesting non-core subsidiaries (Sayxun Tomorqa Export 100% in PF-177) plus putting its 26-story, 66,202 m² Tashkent City skyscraper on sale separately.']
  ],
  risks:['Fitch & S&P highlight remaining directed-lending stock and asset-quality seasoning; full majority privatization shifted into 2026–2027.'],
- approx:'Placed at Asakabank headquarters, Nukus St., Tashkent.',src:[S.fitch,S.spbank,S.ebrd]},
+ approx:'Placed at Asakabank headquarters, Nukus St., Tashkent.',src:[S.fitch,S.spbank,S.ebrd,S.miitpdf]},
 
 {id:'t-aloqabank',name:'Aloqabank JSCB',short:'Aloqabank',alt:'Алоқабанк · State telecom & SME lender · 2026–2027 window',
  lat:41.314,lon:69.280,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'finance',kind:'corp',
  pct:85,valM:210,valTxt:'Mid-large state commercial bank',status:'Bank Reform · 2026–2027 Window',
  decree:'Bank Privatization Strategy (2025–2027) · MEF',
  facts:[
-  ['Status','Privatization deadline deferred from earlier 2023–2025 targets into 2026–2027 while the bank balances commercial digital growth with policy mandates supporting youth entrepreneurship.'],
+  ['Status','Privatization deadline deferred from earlier 2023–2025 targets into 2026–2027 while balancing digital commercial growth with youth-entrepreneurship policy mandates; its 26-story, 80,637 m² Tashkent City tower is marketed separately for sale.'],
   ['Sector footprint','Historically the settlement bank for Uzbekistan\'s telecom and digital sector (Uzbektelecom ecosystem).']
  ],
  risks:['Policy-lending mandates (youth/SME credit quotas) complicate commercial valuation for foreign strategic bank buyers.'],
- approx:'Placed at Aloqabank headquarters, Amir Temur Ave., Tashkent.',src:[S.fitch]},
+ approx:'Placed at Aloqabank headquarters, Amir Temur Ave., Tashkent.',src:[S.fitch,S.miitpdf]},
 
-{id:'t-uzagrosugurta',name:'O\'zagrosug\'urta JSC',short:'O\'zagrosug\'urta',alt:'99.35% state stake · Updated directly in PF-177 Annex 12',
+{id:'t-uzagrosugurta',name:'O\'zagrosug\'urta JSC',short:'O\'zagrosug\'urta (99.35%)',alt:'99.35% state stake (PQ-145 #5 & PF-177 A12) · $17.4M income · $42.8M assets · $33.1M prem.',
  lat:41.318,lon:69.245,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'finance',kind:'corp',
- pct:99.35,valM:45,valTxt:'99.35% national agricultural & general insurer',status:'PF-70 / PF-177 Updated · International Tender',
- decree:'PF-70 & PF-177 Annex 12 (explicit schedule update)',
+ pct:99.35,valM:45,valTxt:'$17.4M income · $42.8M assets · $33.1M prem.',status:'PQ-145 #5 / PF-177 A12 · International Tender',
+ decree:'PQ-145 (21 Apr 2025) #5 & PF-177 Annex 12 · UzSAMA',
+ deck:S.miitpdf,
  facts:[
-  ['State stake offered','99.35% via UzSAMA — schedule explicitly amended in PF-177 Annex 12 (28 Aug 2026) to advance sales execution.'],
+  ['State stake offered','99.35% via UzSAMA — schedule explicitly updated in PF-177 Annex 12 (28 Aug 2026) and showcased on us-uz.gov.uz & invest.gov.uz.'],
+  ['Official MIIT financials','Income: $17.4 million · Total Assets: $42.8 million · Insurance Premiums: $33.1 million · Authorized Capital: $8.6 million.'],
   ['Network','Nationwide branch footprint across every district in Uzbekistan, historically dominant in crop/cotton and compulsory insurance.']
  ],
  risks:['Underwriting profitability historically tied to state agricultural subsidies; transitioning to commercial retail & property lines.'],
- approx:'Placed at O\'zagrosug\'urta headquarters, Shaykhantahur, Tashkent.',src:[S.lex177,S.cappa70]},
+ approx:'Placed at O\'zagrosug\'urta headquarters, Shaykhantahur, Tashkent.',src:[S.miitpdf,S.lex145,S.lex177,S.usuz7,S.invcat7]},
 
-{id:'t-ttz',name:'Tashkent Tractor Plant (TTZ)',short:'Tashkent Tractor Plant',alt:'Тошкент трактор заводи · Agricultural machinery divestment',
+{id:'t-ttz',name:'Tashkent Tractor Plant (TTZ LLC)',short:'Tashkent Tractor Plant',alt:'100% state stake · $76.0M income · $128.3M assets · Charter $15.6M',
  lat:41.354,lon:69.376,region:'Tashkent City',regId:'reg-tashkent-city',track:'pf70',sector:'industry',kind:'corp',
- pct:100,ha:45,valM:75,valTxt:'Industrial campus + agro-machinery brand',status:'PF-70 · Strategic Auction Pipeline',
- decree:'PF-70 (21 Apr 2025) · UzSAMA',
+ pct:100,ha:45,valM:128,valTxt:'$76.0M income · $128.3M assets · 100% LLC',status:'MIIT Prospectus / PF-70 · Strategic Sale',
+ decree:'PF-70 (21 Apr 2025) & MIIT Prospectus (Slide 5) · UzSAMA',
+ deck:S.miitpdf,
  facts:[
-  ['Asset profile','Historic tractor and cotton-harvester assembly complex in northeastern Tashkent (Mirzo Ulugbek / TTZ massif), sitting on valuable urban-industrial land.'],
-  ['Status','Targeted under Uzbekistan\'s 2025–2026 state machinery divestment and industrial-cluster consolidation program.']
+  ['State stake offered','100% of Toshkent Traktor Zavodi LLC — agricultural tractors & cotton harvesters.'],
+  ['Official MIIT financials','Annual Income: $76.0 million · Total Assets: $128.3 million · Charter Capital: $15.6 million.'],
+  ['Associated industrial land','Historic tractor assembly campus in northeastern Tashkent (Mirzo Ulugbek / TTZ massif) with substantial urban-industrial land value.']
  ],
- risks:['Legacy Soviet industrial layout requires major capex; real estate land value often exceeds standalone machinery cash flows.'],
- approx:'Placed at TTZ industrial complex, Mirzo Ulugbek district, Tashkent.',src:[S.cappa70]},
+ risks:['Legacy Soviet industrial layout requires major capex; real estate land value often rivals standalone machinery cash flows.'],
+ approx:'Placed at TTZ industrial complex, Mirzo Ulugbek district, Tashkent.',src:[S.miitpdf,S.cappa70]},
 
 {id:'t-maxam',name:'Maxam-Chirchiq & Ammofos-Maxam',short:'Maxam Chemical JVs',alt:'Chirchiq nitrogen & Almalyk phosphate fertilizer JVs (Uzkimyosanoat / MaxamCorp)',
  lat:41.482,lon:69.590,region:'Tashkent Region',regId:'reg-tashkent-region',track:'pf70',sector:'agro',kind:'corp',
@@ -507,103 +688,114 @@ D.entities=[
  risks:['Existing 49% foreign partner rights and gas-feedstock tariff reforms shape buyer options.'],
  approx:'Placed at Maxam-Chirchiq industrial site, Chirchiq, Tashkent Region.',src:[S.cappa70,S.dav]},
 
-/* ---- 10 THERMAL POWER PLANTS (PF-70 / PP-145 — 100% PUBLIC AUCTION LIST) ---- */
-{id:'tpp-turakurgan',name:'Turakurgan Thermal Power Plant',short:'Turakurgan TPP',alt:'Тўрақўрғон ИЭС · 900 MW Mitsubishi CCGT · 100% auction',
+/* ---- 10 THERMAL POWER PLANTS (PQ-145 #10–#19 — 1,420.8 HA COMBINED LAND BANK!) ---- */
+{id:'tpp-turakurgan',name:'Turakurgan Thermal Power Plant',short:'Turakurgan TPP',alt:'980 MW CCGT (2019) · 91.6 ha land bank · 206,600 m² bldgs · 100% auction',
  lat:40.967,lon:71.485,region:'Namangan',regId:'reg-namangan',track:'pf70',sector:'energy',kind:'tpp',
- pct:100,valM:600,valTxt:'900 MW modern CCGT (~$1.2B build)',status:'PF-70 10-TPP List · 100% International Auction',
- decree:'PF-70 / PP-145 · JSC Thermal Power Plants (1 of 10 TPPs)',
+ pct:100,ha:91.6,valM:600,valTxt:'980 MW CCGT · 91.6 ha · 206.6k m²',status:'PQ-145 #10 · 100% International Auction',
+ decree:'PQ-145 (21 Apr 2025) #10 · JSC Thermal Power Plants (1 of 10 TPPs)',
+ deck:S.miitpdf,
  facts:[
-  ['State stake offered','100% via open international auction (Big Four valuation & international financial advisors).'],
-  ['Capacity & tech','900 MW (2×450 MW) modern combined-cycle gas turbine (CCGT) plant commissioned 2019–2020 with JICA financing and Mitsubishi Hitachi Power Systems turbines — the newest, most efficient plant in the 10-TPP basket.'],
-  ['Grid role','Anchor baseload power supplier for the entire densely populated Fergana Valley (Namangan, Andijan, Fergana).']
+  ['State stake offered','100% via open international auction (PQ-145 target: consultant Q2 2025, public tender Q4 2025 onward).'],
+  ['Official MIIT specs','Installed capacity: 980 MW (Mitsubishi CCGT, operational since 2019) · Land Bank: 91.6 hectares · Optimized Buildings: 206,600 m² · Fuel: gas / backup.'],
+  ['Grid role','Newest, highest-efficiency plant in the 10-TPP basket; anchor baseload supplier for the entire densely populated Fergana Valley.']
  ],
  risks:[
   'PPA (Power Purchase Agreement) tariff reform & fuel-supply pass-through with Uzenergosotish / Uztransgaz will dictate international IPP bid prices.'
  ],
- approx:'Placed directly at Turakurgan TPP site, Namangan Region.',src:[S.cappa70]},
+ approx:'Placed directly at the 91.6 ha Turakurgan TPP site, Namangan Region.',src:[S.miitpdf,S.lex145,S.cappa70]},
 
-{id:'tpp-syrdarya',name:'Syrdarya Thermal Power Plant',short:'Syrdarya TPP',alt:'Сирдарё ИЭС · 3,215 MW · Central Asia\'s largest legacy gas TPP',
+{id:'tpp-syrdarya',name:'Syrdarya Thermal Power Plant',short:'Syrdarya TPP',alt:'3,200 MW (1972) · 210.2 ha land bank · 163,000 m² bldgs · 100% auction',
  lat:40.233,lon:69.104,region:'Syrdarya',regId:'reg-syrdarya',track:'pf70',sector:'energy',kind:'tpp',
- pct:100,valM:500,valTxt:'3,215 MW (10 units, 1972–1981)',status:'PF-70 10-TPP List · 100% International Auction',
- decree:'PF-70 / PP-145 · JSC Thermal Power Plants (2 of 10 TPPs)',
+ pct:100,ha:210.2,valM:500,valTxt:'3,200 MW · 210.2 ha · 163k m²',status:'PQ-145 #13 · 100% International Auction',
+ decree:'PQ-145 (21 Apr 2025) #13 · JSC Thermal Power Plants (2 of 10 TPPs)',
+ deck:S.miitpdf,
  facts:[
-  ['State stake offered','100% of the legacy JSC Syrdarya TPP (separate from ACWA Power\'s new adjacent 1,500 MW CCGT IPP).'],
-  ['Capacity','3,215 MW installed across 10 Soviet-era steam units in Shirin — supplies ~15–20% of national electricity, though with high specific gas consumption.'],
-  ['Associated site','Vast industrial generation & cooling-canal footprint on the South Golodnaya Steppe Canal near Shirin.']
+  ['State stake offered','100% of legacy JSC Syrdarya TPP (separate from ACWA Power\'s new adjacent 1,500 MW CCGT IPP).'],
+  ['Official MIIT specs','Installed capacity: 3,200 MW (operational since 1972) · Land Bank: 210.2 hectares · Optimized Buildings: 163,000 m² · Fuel: gas, coal, mazut.'],
+  ['Grid role','Central Asia\'s largest legacy gas steam station, historically supplying ~15–20% of national electricity.']
  ],
  risks:[
   'Aging steam turbines consume ~35–40% more natural gas per MWh than modern CCGTs — buyer must commit to repowering/rehabilitation capex.'
  ],
- approx:'Placed directly at Syrdarya TPP in Shirin, Syrdarya Region.',src:[S.cappa70]},
+ approx:'Placed directly at the 210.2 ha Syrdarya TPP complex in Shirin, Syrdarya Region.',src:[S.miitpdf,S.lex145,S.cappa70]},
 
-{id:'tpp-navoi',name:'Navoi Thermal Power Plant',short:'Navoi TPP',alt:'Навоий ИЭС · ~2,068 MW gas/CCGT station · 100% auction',
+{id:'tpp-navoi',name:'Navoi Thermal Power Plant',short:'Navoi TPP',alt:'2,018 MW / 277 Gcal/h (1963) · 148.1 ha land bank · 126,700 m² bldgs · 100% auction',
  lat:40.118,lon:65.302,region:'Navoi',regId:'reg-navoi',track:'pf70',sector:'energy',kind:'tpp',
- pct:100,valM:450,valTxt:'~2,068 MW mixed CCGT & steam units',status:'PF-70 10-TPP List · 100% International Auction',
- decree:'PF-70 / PP-145 · JSC Thermal Power Plants (3 of 10 TPPs)',
+ pct:100,ha:148.1,valM:450,valTxt:'2,018 MW · 148.1 ha · 126.7k m²',status:'PQ-145 #18 · 100% International Auction',
+ decree:'PQ-145 (21 Apr 2025) #18 · JSC Thermal Power Plants (3 of 10 TPPs)',
+ deck:S.miitpdf,
  facts:[
   ['State stake offered','100% via international auction.'],
-  ['Capacity','~2,068 MW (combining 478 MW & 450 MW modern Mitsubishi CCGT blocks with older steam units; 3rd 650 MW CCGT in development).'],
+  ['Official MIIT specs','Installed capacity: 2,018 MW & 277 Gcal/h heat (operational since 1963; combines modern Mitsubishi CCGT blocks with legacy steam units) · Land Bank: 148.1 hectares · Optimized Buildings: 126,700 m².'],
   ['Strategic off-take','Directly powers Navoi Mining & Metallurgical Combine (NMMC), Navoiyazot, and Navoi FEZ.']
  ],
  risks:['High industrial load stability, but requires clarity on long-term gas supply contracts and legacy unit decommissioning.'],
- approx:'Placed directly at Navoi TPP industrial site, Karmana / Navoi.',src:[S.cappa70]},
+ approx:'Placed directly at the 148.1 ha Navoi TPP site, Karmana / Navoi.',src:[S.miitpdf,S.lex145,S.cappa70]},
 
-{id:'tpp-tashkent',name:'Tashkent TPP (Kibray) & Tashkent CHPP',short:'Tashkent TPP & CHPP',alt:'Тошкент ИЭС (2,230 MW) & Тошкент ИЭМ · 2 of 10 TPPs for 100% auction',
+{id:'tpp-tashkent',name:'Tashkent TPP (Kibray) & Tashkent CHPP',short:'Tashkent TPP & CHPP',alt:'2,230 MW TPP (84.9 ha) & 57 MW / 650 Gcal/h CHPP (13.9 ha) · 98.8 ha combined',
  lat:41.368,lon:69.342,region:'Tashkent Region',regId:'reg-tashkent-region',track:'pf70',sector:'energy',kind:'tpp',
- pct:100,valM:420,valTxt:'2,230 MW TPP + city cogeneration plant',status:'PF-70 10-TPP List · 100% International Auction',
- decree:'PF-70 / PP-145 · JSC Thermal Power Plants (4 & 5 of 10 TPPs)',
+ pct:100,ha:98.8,valM:420,valTxt:'2,287 MW / 927 Gcal/h · 98.8 ha total',status:'PQ-145 #16 & #17 · 100% Auctions',
+ decree:'PQ-145 (21 Apr 2025) #16 & #17 · JSC Thermal Power Plants (4 & 5 of 10 TPPs)',
+ deck:S.miitpdf,
  facts:[
-  ['Assets included','JSC Tashkent Thermal Power Plant (Kibray district, 2,230 MW — 12 legacy 150 MW blocks + 370 MW CCGT) AND JSC Tashkent Combined Heat & Power Plant (Tashkent CHPP, supplying district heating & power inside Tashkent City).'],
-  ['State stake offered','100% in both generation companies.']
+  ['Tashkent TPP (PQ-145 #17)','100% stake · 2,230 MW & 277 Gcal/h (op. 1961) · Land Bank: 84.9 hectares · Buildings: 66,200 m² · Kibray district.'],
+  ['Tashkent CHPP (PQ-145 #16)','100% stake · 57 MW & 650 Gcal/h city cogeneration (op. 1939) · Land Bank: 13.9 hectares inside Tashkent City · Buildings: 42,200 m².']
  ],
- risks:['Heavy winter heating obligation in Tashkent City; air-quality pressure during winter mazut (fuel oil) burning when gas runs short.'],
- approx:'Placed at Tashkent TPP in Kibray / Salar corridor northeast of Tashkent.',src:[S.cappa70]},
+ risks:['Heavy winter district-heating obligation in Tashkent City; air-quality pressure during winter mazut (fuel oil) burning when gas runs short.'],
+ approx:'Placed at the 84.9 ha Tashkent TPP complex in Kibray northeast of Tashkent.',src:[S.miitpdf,S.lex145,S.cappa70]},
 
-{id:'tpp-angren',name:'Angren TPP & Yangi-Angren (Novo-Angren) TPP',short:'Angren & Yangi-Angren',alt:'Ангрен ИЭС & Янги Ангрен ИЭС · ~2,584 MW coal-fired pair',
+{id:'tpp-angren',name:'Yangi-Angren (99.6%) & Angren TPP (100%)',short:'Angren & Yangi-Angren',alt:'2,493 MW coal pair · 528.2 ha combined land bank (376.1 + 152.1 ha) · 238.9k m²',
  lat:41.028,lon:70.118,region:'Tashkent Region',regId:'reg-tashkent-region',track:'pf70',sector:'energy',kind:'tpp',
- pct:100,valM:350,valTxt:'~2,584 MW coal-fired generation pair',status:'PF-70 10-TPP List · 100% International Auction',
- decree:'PF-70 / PP-145 · JSC Thermal Power Plants (6 & 7 of 10 TPPs)',
+ pct:99.6,ha:528.2,valM:350,valTxt:'2,493 MW coal pair · 528.2 ha land',status:'PQ-145 #11 & #12 · Trust-Right / Auction',
+ decree:'PQ-145 (21 Apr 2025) #11 & #12 · JSC Thermal Power Plants (6 & 7 of 10 TPPs)',
+ deck:S.miitpdf,
  facts:[
-  ['Assets included','JSC Yangi-Angren TPP (2,100 MW, 7×300 MW coal/gas units) and JSC Angren TPP (~484 MW, including 150 MW high-ash coal unit).'],
-  ['Fuel base','Located directly beside the Angren lignite coal mine — previously managed under trust management by Central Asia Energy / Kazakhstani partners before full 100% privatization listing.']
+  ['Yangi-Angren TPP (PQ-145 #11)','99.6% stake · 2,100 MW (op. 1985) · Land Bank: 376.1 hectares (#1 largest TPP land footprint in Uzbekistan!) · Buildings: 160,500 m².'],
+  ['Angren TPP (PQ-145 #12)','100% stake (99% in MIIT deck) · 393 MW & 278 Gcal/h (op. 1967) · Land Bank: 152.1 hectares · Buildings: 78,400 m².'],
+  ['Trust-management clause','Invest.gov.uz notes that where state shares are under trust management (previously Central Asia Energy), shares are first offered to the trustee at appraised value before open bidding.']
  ],
  risks:[
-  'Coal-fired assets face strict ESG/DFI financing exclusions (Western/multilateral banks cannot finance coal), narrowing the bidder pool primarily to Asian, Gulf, CIS, or regional industrial groups.'
+  'Coal-fired assets face strict Western/DFI ESG financing exclusions, narrowing bidders primarily to Asian, Gulf, CIS, or regional industrial groups.'
  ],
- approx:'Placed at the Angren / Nurabad power generation corridor, Tashkent Region.',src:[S.cappa70]},
+ approx:'Placed at the 528.2 ha Angren / Nurabad coal-power corridor, Tashkent Region.',src:[S.miitpdf,S.lex145,S.invguide,S.cappa70]},
 
-{id:'tpp-takhiatash',name:'Takhiatash Thermal Power Plant',short:'Takhiatash TPP',alt:'Тахиатош ИЭС · ~730+ MW CCGT · Western Uzbekistan anchor',
+{id:'tpp-takhiatash',name:'Takhiatash Thermal Power Plant',short:'Takhiatash TPP',alt:'1,080 MW (1956 + 2020 CCGT) · 225.2 ha land bank · 47,670 m² bldgs · 100% auction',
  lat:42.333,lon:59.546,region:'Karakalpakstan',regId:'reg-karakalpakstan',track:'pf70',sector:'energy',kind:'tpp',
- pct:100,valM:320,valTxt:'~730+ MW (2×280 MW Hyundai CCGT + legacy)',status:'PF-70 10-TPP List · 100% International Auction',
- decree:'PF-70 / PP-145 · JSC Thermal Power Plants (8 of 10 TPPs)',
+ pct:100,ha:225.2,valM:320,valTxt:'1,080 MW · 225.2 ha · 47.7k m²',status:'PQ-145 #19 · 100% International Auction',
+ decree:'PQ-145 (21 Apr 2025) #19 · JSC Thermal Power Plants (8 of 10 TPPs)',
+ deck:S.miitpdf,
  facts:[
-  ['State stake offered','100% via international auction.'],
-  ['Capacity','Two modern 280 MW Hyundai CCGT blocks (560 MW, ADB-financed, commissioned 2020) plus legacy steam units supplying Karakalpakstan and Khorezm.']
+  ['State stake offered','100% under PQ-145 (98.9% in MIIT deck) via international auction.'],
+  ['Official MIIT specs','Installed capacity: 1,080 MW (operational since 1956; includes two modern 280 MW Hyundai CCGT blocks financed by ADB in 2020) · Land Bank: 225.2 hectares · Optimized Buildings: 47,670 m².']
  ],
  risks:['Amu Darya cooling-water scarcity during severe Aral basin droughts requires closed-loop water management.'],
- approx:'Placed directly at Takhiatash TPP on the Amu Darya south of Nukus.',src:[S.cappa70]},
+ approx:'Placed directly at the 225.2 ha Takhiatash TPP site on the Amu Darya south of Nukus.',src:[S.miitpdf,S.lex145,S.cappa70]},
 
-{id:'tpp-mubarek',name:'Mubarek CHPP (Combined Heat & Power)',short:'Mubarek CHPP',alt:'Муборак ИЭМ · Industrial steam & power for Mubarek Gas Plant',
+{id:'tpp-mubarek',name:'Mubarek CHPP (Thermal Power Center)',short:'Mubarek CHPP',alt:'100 MW / 1,348 Gcal/h (1985) · 33.1 ha land bank · 36,400 m² bldgs · 100% auction',
  lat:39.256,lon:65.150,region:'Kashkadarya',regId:'reg-kashkadarya',track:'pf70',sector:'energy',kind:'tpp',
- pct:100,valM:60,valTxt:'60 MW + industrial process steam',status:'PF-70 10-TPP List · 100% International Auction',
- decree:'PF-70 / PP-145 · JSC Thermal Power Plants (9 of 10 TPPs)',
+ pct:100,ha:33.1,valM:60,valTxt:'100 MW / 1,348 Gcal/h · 33.1 ha',status:'PQ-145 #14 · 100% International Auction',
+ decree:'PQ-145 (21 Apr 2025) #14 · JSC Thermal Power Plants (9 of 10 TPPs)',
+ deck:S.miitpdf,
  facts:[
   ['State stake offered','100% via open auction.'],
-  ['Industrial role','Supplies process steam and electricity directly to the Mubarek Gas Processing Plant and town district heating in Kashkadarya.']
+  ['Official MIIT specs','Installed capacity: 100 MW electricity & 1,348 Gcal/h process steam (operational since 1985) · Land Bank: 33.1 hectares · Buildings: 36,400 m².'],
+  ['Industrial role','Supplies process steam and power directly to the Mubarek Gas Processing Plant and town district heating.']
  ],
  risks:['Tightly coupled single-customer industrial off-take with Mubarek GPP (which ran at 43% load in Q1 2026).'],
- approx:'Placed at Mubarek industrial complex, Kashkadarya Region.',src:[S.cappa70]},
+ approx:'Placed at the 33.1 ha Mubarek CHPP industrial site, Kashkadarya Region.',src:[S.miitpdf,S.lex145,S.cappa70]},
 
-{id:'tpp-fergana',name:'Fergana CHPP (Combined Heat & Power)',short:'Fergana CHPP',alt:'Фарғона ИЭМ · Industrial steam & district heat for Fergana',
+{id:'tpp-fergana',name:'Fergana CHPP (Thermal Power Center)',short:'Fergana CHPP',alt:'329 MW / 1,438 Gcal/h (1956) · 85.7 ha land bank · 134,900 m² bldgs · 100% auction',
  lat:40.376,lon:71.812,region:'Fergana',regId:'reg-fergana',track:'pf70',sector:'energy',kind:'tpp',
- pct:100,valM:85,valTxt:'~305 MW + industrial steam & heat',status:'PF-70 10-TPP List · 100% International Auction',
- decree:'PF-70 / PP-145 · JSC Thermal Power Plants (10 of 10 TPPs)',
+ pct:100,ha:85.7,valM:85,valTxt:'329 MW / 1,438 Gcal/h · 85.7 ha',status:'PQ-145 #15 · 100% International Auction',
+ decree:'PQ-145 (21 Apr 2025) #15 · JSC Thermal Power Plants (10 of 10 TPPs)',
+ deck:S.miitpdf,
  facts:[
   ['State stake offered','100% via open auction.'],
+  ['Official MIIT specs','Installed capacity: 329 MW electricity & 1,438 Gcal/h steam/heat (operational since 1956) · Land Bank: 85.7 hectares · Buildings: 134,900 m².'],
   ['Industrial role','Supplies industrial steam to Fergana Oil Refinery (returned to state ownership in 2026), Ferganaazot (Indorama), and Fergana city district heating.']
  ],
  risks:['Legacy Soviet cogeneration boilers need modernization; payment reliability tied to municipal heating tariffs and Fergana Oil Refinery rehabilitation.'],
- approx:'Placed at Fergana industrial zone, Fergana Region.',src:[S.cappa70]},
+ approx:'Placed at the 85.7 ha Fergana CHPP industrial zone, Fergana Region.',src:[S.miitpdf,S.lex145,S.cappa70]},
 
 /* ==================== TRACK 3: UzNIF (FRANKLIN TEMPLETON LSE IPO) & 12 FLAGSHIP IPOs ==================== */
 {id:'u-uznif',name:'UzNIF — National Investment Fund of Uzbekistan',short:'UzNIF (LSE/TSE IPO)',alt:'Managed by Franklin Templeton · Dual-listed May 18, 2026 ($1.95B cap)',
@@ -738,14 +930,15 @@ D.entities=[
  risks:['Subsidized household utility tariffs remain below cost-recovery; long-term investment return depends on sustained tariff liberalization through 2028.'],
  approx:'Placed at central Tashkent railway & utility administration corridor.',src:[S.lse,S.ipo12,S.uznif,S.imf26]},
 
-{id:'u-uzex',name:'UZEX Commodity Exchange & Uzbekinvest Insurance',short:'UZEX & Uzbekinvest',alt:'ЎзРТХБ (Commodity Exchange) & Ўзбекинвест (Export-Import Insurance) · UzNIF holdings',
+{id:'u-uzex',name:'UZEX Commodity Exchange & Uzbekinvest Insurance',short:'UZEX & Uzbekinvest',alt:'ЎзРТХБ (Exchange) & Ўзбекинвест ($38.2M income, $178.6M assets, $22.9M prem.)',
  lat:41.294,lon:69.239,region:'Tashkent City',regId:'reg-tashkent-city',track:'uznif',sector:'finance',kind:'ipo',
- pct:25,valM:320,valTxt:'High-margin exchange & export insurer in UzNIF',status:'UzNIF Portfolio (LSE)',
- decree:'UzNIF LSE Listing (May 2026) · PF-177 Annex 12 update',
+ pct:25,valM:350,valTxt:'UZEX + Uzbekinvest ($178.6M assets)',status:'UzNIF Portfolio (LSE) / PQ-145',
+ decree:'UzNIF LSE Listing (May 2026) · PQ-145 & PF-177 A12',
+ deck:S.miitpdf,
  facts:[
   ['UZEX (Uzbekistan Republican Commodity Exchange)','Highly profitable monopoly platform for domestic commodity trading, cotton, fuel, metals, and public procurement — already TSE-listed and a dividend anchor of UzNIF.'],
-  ['Uzbekinvest Export-Import Insurance','Uzbekistan\'s largest insurer with international credit rating; minority stake sits in UzNIF (PF-177 Annex 12 also cleaned legacy overlapping privatization clauses).']
+  ['Uzbekinvest Export-Import Insurance','Official MIIT financials: Income $38.2 million, Total Assets $178.6 million, Authorized Capital $98.3 million, Insurance Premiums $22.9 million (75% listed in PQ-145 / 95.2% in MIIT book; minority stake sits in UzNIF; PF-177 Annex 12 harmonized legacy schedules).']
  ],
  risks:['UZEX earnings are sensitive to regulatory changes in mandatory exchange-trading quotas for state commodities.'],
- approx:'Placed at UZEX headquarters, Bobur St. 77, Yakkasaray, Tashkent.',src:[S.lse,S.uznif,S.lex177]}
+ approx:'Placed at UZEX headquarters, Bobur St. 77, Yakkasaray, Tashkent.',src:[S.lse,S.uznif,S.miitpdf,S.invguide,S.lex177]}
 ];

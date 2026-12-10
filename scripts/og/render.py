@@ -91,7 +91,7 @@ OG_OVERRIDE_CSS = """
 <div id="og-fade"></div>
 <div id="og-pill-left">
   <span><i style="background:#f0b340"></i>PF-177 Stakes</span>
-  <span><i class="dia" style="background:#5aa8ff"></i>PF-70 &amp; TPPs</span>
+  <span><i class="dia" style="background:#5aa8ff"></i>PQ-145 &amp; TPPs</span>
   <span><i style="background:#b99cf0"></i>UzNIF &amp; IPOs</span>
   <span><i class="sq" style="background:#3ecfa3"></i>Land &amp; Real Estate</span>
 </div>
