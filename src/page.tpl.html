@@ -1,0 +1,1060 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Uzbekistan Privatization Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one-screen sovereign capital & cadastral dispatch board. Interactive map on the left, searchable ledger & directory on the right. */
+:root{
+  color-scheme:dark;
+  --bg:#0b1215; --surface:#111b1f; --surface2:#18262b; --surface3:#1f3036;
+  --line:#25373d; --line2:#334950;
+  --fg:#e6efed; --muted:#8fa5a6; --faint:#5f7678;
+  --land:#121d21; --land-uz:#18272c; --border-uz:#7b9fa1; --reg-line:#3a565e;
+  --water:#0d2732; --river:#1d4252;
+  --accent:#eab346;
+  /* Deal Track palette */
+  --tr-pf177:#f0b340;
+  --tr-pf70:#5aa8ff;
+  --tr-uznif:#b99cf0;
+  --tr-land:#3ecfa3;
+  --tr-completed:#4cc4dc;
+  --tr-contested:#ff6178;
+  /* Sector palette */
+  --sec-finance:#f0b340;
+  --sec-energy:#f08a4b;
+  --sec-industry:#5aa8ff;
+  --sec-transport:#b99cf0;
+  --sec-realestate:#3ecfa3;
+  --sec-agro:#9ad468;
+  --halo:#0b1215;
+  --shadow:0 8px 24px rgba(0,0,0,.38);
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  color-scheme:light;
+  --bg:#eaefec; --surface:#f7faf8; --surface2:#ecf2ef; --surface3:#e2eae6;
+  --line:#cdd9d5; --line2:#b2c3be;
+  --fg:#112328; --muted:#4b6364; --faint:#7a908f;
+  --land:#dce4e0; --land-uz:#f9fbfa; --border-uz:#4e6968; --reg-line:#b8cac5;
+  --water:#bed8e1; --river:#8cbac9;
+  --accent:#9e6200;
+  --tr-pf177:#b87400;
+  --tr-pf70:#1e6cc7;
+  --tr-uznif:#744dc4;
+  --tr-land:#0d8f69;
+  --tr-completed:#0a829c;
+  --tr-contested:#cc2442;
+  --sec-finance:#b87400;
+  --sec-energy:#c45518;
+  --sec-industry:#1e6cc7;
+  --sec-transport:#744dc4;
+  --sec-realestate:#0d8f69;
+  --sec-agro:#458518;
+  --halo:#f9fbfa;
+  --shadow:0 8px 22px rgba(17,35,40,.14);
+}}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#eaefec; --surface:#f7faf8; --surface2:#ecf2ef; --surface3:#e2eae6;
+  --line:#cdd9d5; --line2:#b2c3be;
+  --fg:#112328; --muted:#4b6364; --faint:#7a908f;
+  --land:#dce4e0; --land-uz:#f9fbfa; --border-uz:#4e6968; --reg-line:#b8cac5;
+  --water:#bed8e1; --river:#8cbac9;
+  --accent:#9e6200;
+  --tr-pf177:#b87400;
+  --tr-pf70:#1e6cc7;
+  --tr-uznif:#744dc4;
+  --tr-land:#0d8f69;
+  --tr-completed:#0a829c;
+  --tr-contested:#cc2442;
+  --sec-finance:#b87400;
+  --sec-energy:#c45518;
+  --sec-industry:#1e6cc7;
+  --sec-transport:#744dc4;
+  --sec-realestate:#0d8f69;
+  --sec-agro:#458518;
+  --halo:#f9fbfa;
+  --shadow:0 8px 22px rgba(17,35,40,.14);
+}
+*{box-sizing:border-box}
+::selection{background:var(--accent);color:var(--bg)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.48;caret-color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{opacity:.88}
+
+/* Custom scrollbars matched to surface palette */
+.body{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.body::-webkit-scrollbar{width:7px}
+.body::-webkit-scrollbar-track{background:transparent}
+.body::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px 9px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{min-width:0;flex:1 1 280px;max-width:440px}
+.brand h1{font-family:var(--f-display);font-weight:700;font-size:27px;line-height:1;letter-spacing:.02em;text-transform:uppercase;margin:0}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.35;max-width:52ch}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 20px;margin-left:auto}
+.kpi{min-width:0;max-width:146px}
+.kpi b{display:block;font-family:var(--f-display);font-weight:600;font-size:23px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi b small{font-family:var(--f-mono);font-size:10.5px;font-weight:400;color:var(--muted);margin-left:4px}
+.kpi span{display:block;font-size:11px;line-height:1.28;color:var(--muted);margin-top:3px}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 460px;min-height:0}
+.mapwrap{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--land)}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}
+.panel{border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-width:0;min-height:0}
+
+/* Map vector styling */
+.c-land{fill:var(--land);stroke:var(--line2);stroke-width:.8;vector-effect:non-scaling-stroke}
+.c-uz-bg{fill:var(--land-uz);stroke:none;pointer-events:none}
+.c-uz-outer{fill:none;stroke:var(--border-uz);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
+.reg path{fill:var(--reg-fill,var(--land-uz));fill-opacity:var(--reg-op,.18);stroke:var(--reg-line);stroke-width:.85;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .16s ease,stroke .16s ease}
+.reg:hover path{fill-opacity:calc(var(--reg-op,.18) + .16);stroke:var(--accent);stroke-width:1.35}
+.reg.sel path{fill-opacity:.38;stroke:var(--accent);stroke-width:2}
+.reg .pilot-hatch{fill:url(#agro-hatch);stroke:none;pointer-events:none;opacity:.85}
+#map.hide-regions .reg path{fill-opacity:0;stroke-opacity:.32}
+#map.hide-regions .reg .pilot-hatch{opacity:0}
+#map.hide-regions .reg.sel path{fill-opacity:.22;stroke-opacity:1}
+.lake{fill:var(--water);stroke:none;pointer-events:none}
+.river{fill:none;stroke:var(--river);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;pointer-events:none}
+.cname{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase;fill:var(--faint);text-anchor:middle;pointer-events:none}
+.cname.uz{fill:var(--muted);font-size:17px;opacity:.45}
+.rname{font-family:var(--f-display);font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:var(--muted);text-anchor:middle;pointer-events:none;opacity:.75;paint-order:stroke;stroke:var(--halo);stroke-width:2.5px}
+#map.hide-regions .rname{opacity:.25}
+
+/* Track vs Sector marker color system */
+.mk{cursor:pointer}
+.mk text{font-family:var(--f-body);font-size:11px;font-weight:500;fill:var(--fg);paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.mk.city{cursor:default;pointer-events:none}
+.mk.city circle{fill:var(--bg);stroke:var(--muted);stroke-width:1.1}
+.mk.city text{fill:var(--muted);font-weight:400;font-size:10px}
+.mk.city.cap text{font-weight:600;fill:var(--fg)}
+
+.tr-pf177{--mc:var(--tr-pf177)}
+.tr-pf70{--mc:var(--tr-pf70)}
+.tr-uznif{--mc:var(--tr-uznif)}
+.tr-land{--mc:var(--tr-land)}
+.tr-completed{--mc:var(--tr-completed)}
+.tr-contested{--mc:var(--tr-contested)}
+
+#map.mode-sector .sec-finance{--mc:var(--sec-finance)}
+#map.mode-sector .sec-energy{--mc:var(--sec-energy)}
+#map.mode-sector .sec-industry{--mc:var(--sec-industry)}
+#map.mode-sector .sec-transport{--mc:var(--sec-transport)}
+#map.mode-sector .sec-realestate{--mc:var(--sec-realestate)}
+#map.mode-sector .sec-agro{--mc:var(--sec-agro)}
+
+.mk .shape{fill:var(--mc);fill-opacity:.9;stroke:var(--halo);stroke-width:1.25}
+.mk .ring{fill:none;stroke:var(--mc);stroke-width:1.1;stroke-dasharray:2.4 2.4;opacity:.9}
+.mk .land-area{fill:var(--mc);fill-opacity:.11;stroke:var(--mc);stroke-width:1;stroke-dasharray:3 2.5;pointer-events:none}
+.mk.kind-alert .shape{stroke:var(--fg);stroke-width:1.4}
+.mk .halo{display:none;fill:none;stroke:var(--accent);stroke-width:2.2}
+.mk.sel .halo{display:block}
+.mk.lh text{display:none}
+.mk.dim{opacity:.2}
+.mk.off{display:none}
+
+#map.hide-pf177 .mk.tr-pf177,
+#map.hide-pf70 .mk.tr-pf70,
+#map.hide-uznif .mk.tr-uznif,
+#map.hide-land .mk.tr-land,
+#map.hide-completed .mk.tr-completed,
+#map.hide-contested .mk.tr-contested{display:none}
+
+/* Map overlays */
+.layers{position:absolute;top:10px;left:max(10px,env(safe-area-inset-left,0px));right:52px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;padding:4.5px 8px;border:1px solid var(--line2);border-radius:3px;background:var(--surface);font-size:11.5px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.chip:hover{background:var(--surface2)}
+.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.chip:has(input:not(:checked)){color:var(--muted);background:var(--bg);border-style:dashed}
+.chip:has(input:not(:checked)) svg{opacity:.38}
+.chip svg{width:11px;height:11px;flex:none}
+.chip .cnt{font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+
+.zoom{position:absolute;top:10px;right:max(10px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:4px}
+.zoom button{width:34px;height:34px;border:1px solid var(--line2);border-radius:3px;background:var(--surface);display:grid;place-items:center;padding:0;color:var(--fg)}
+.zoom button:hover{background:var(--surface2)}
+.zoom button svg{width:16px;height:16px}
+
+.legend{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:10px;max-width:min(365px,calc(100% - 20px));border:1px solid var(--line2);border-radius:3px;background:var(--surface);font-size:11.5px;box-shadow:var(--shadow)}
+.legend summary{padding:6px 10px;cursor:pointer;font-family:var(--f-display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.legend summary::-webkit-details-marker{display:none}
+.legend summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .16s ease}
+.legend[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+.legend .lg{padding:2px 10px 10px;display:grid;gap:9px;border-top:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:3px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:4px 10px;font-size:11.5px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:500}
+.lrow{display:flex;flex-wrap:wrap;gap:4px 11px;align-items:center}
+.lrow span{display:inline-flex;align-items:center;gap:5px}
+.lrow i{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.lrow i.sq{border-radius:1px}
+.lrow i.hatch{width:14px;height:10px;border-radius:1px;border:1px solid var(--tr-land);background:repeating-linear-gradient(-45deg,transparent,transparent 2px,var(--tr-land) 2px,var(--tr-land) 3.5px)}
+.lhead{color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;margin-bottom:3px;font-family:var(--f-display);font-weight:600}
+
+.tip{position:absolute;pointer-events:none;z-index:5;max-width:290px;padding:8px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--surface);font-size:12px;box-shadow:var(--shadow)}
+.tip b{display:block;font-weight:600;line-height:1.25}
+.tip span{display:block;color:var(--muted);margin-top:2px;line-height:1.35}
+.sheet{display:none}
+
+/* Right-hand Ledger Panel */
+.search{padding:10px 14px 0;position:relative}
+.search input{width:100%;padding:8px 34px 8px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--bg);font-size:13.5px}
+.search input::placeholder{color:var(--muted)}
+.search .kbd{position:absolute;right:22px;top:17px;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:2px;padding:0 5px;pointer-events:none}
+.tabs{display:flex;gap:0;padding:8px 12px 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;justify-content:space-between}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:transparent;padding:7px 7px 8px;font-family:var(--f-display);font-weight:600;font-size:13.8px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.body{flex:1;min-height:0;overflow-y:auto;padding:14px;padding-right:max(14px,env(safe-area-inset-right,0px))}
+.body h2{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.06;letter-spacing:.02em;text-transform:uppercase;margin:0;text-wrap:balance}
+.body h3{font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 7px}
+.body p{margin:0 0 9px;max-width:66ch}
+.sub{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.38}
+.back{border:0;background:transparent;color:var(--muted);padding:0;margin-bottom:10px;font-size:12.5px;display:inline-flex;align-items:center;gap:5px}
+.back:hover{color:var(--fg)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tag{font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--tc,var(--line2));color:var(--tc,var(--muted));border-radius:2px;font-weight:500}
+
+.facts{display:grid;grid-template-columns:minmax(108px,33%) minmax(0,1fr);gap:0;margin:12px 0 0;font-size:13px}
+.facts dt,.facts dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--muted);padding-right:10px;font-size:12.5px}
+.facts dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+.meter{margin-top:12px}
+.meter .bar{height:9px;background:var(--surface2);border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--mc,var(--accent))}
+.meter .cap{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-top:4px}
+.meter .cap b{color:var(--fg);font-family:var(--f-mono);font-weight:500}
+.meter .cap span:last-child{text-align:right}
+
+.risks{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.risks li{padding:8px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--surface2);font-size:13px;line-height:1.45;max-width:64ch}
+.risks li.alert{border-color:var(--tr-contested);background:color-mix(in srgb,var(--tr-contested) 8%,var(--surface2))}
+
+.approx{font-size:12px;color:var(--muted);margin-top:12px}
+.src{font-size:12px;padding-left:18px;margin:0}
+.src li{margin-bottom:4px;overflow-wrap:anywhere}
+
+/* Filter bars & directory rows */
+.filters{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.filters button{border:1px solid var(--line2);background:transparent;border-radius:3px;padding:3px 8px;font-size:11.5px;display:inline-flex;align-items:center;gap:4px}
+.filters button:hover{background:var(--surface2)}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:500}
+.filters button[aria-pressed="true"] .cnt{color:var(--bg);opacity:.78}
+.filters .cnt{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+
+.ctrlrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+.ctrlrow select,.calc-in input{width:100%;padding:6px 8px;border:1px solid var(--line2);border-radius:3px;background:var(--bg);font-size:12.5px}
+
+.list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.list button{width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;padding:8px 4px;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:3px 9px;align-items:center}
+.list button:hover{background:var(--surface2)}
+.list .nm{font-weight:500;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.list .sm{grid-column:2/4;color:var(--muted);font-size:12px;line-height:1.35}
+.list .val{font-family:var(--f-mono);font-size:11.5px;color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list .sw{width:9px;height:9px;border-radius:50%;background:var(--sc,var(--muted))}
+.list .sw.sq{border-radius:1px}
+.list .sw.dia{border-radius:1px;transform:rotate(45deg);width:8px;height:8px}
+.list .mini{grid-column:2/4;height:3px;background:var(--surface2);border-radius:2px;overflow:hidden;margin-top:2px}
+.list .mini i{display:block;height:100%;background:var(--sc,var(--accent))}
+
+/* Compact stat grids (PF-177 / Regions / UzNIF) */
+.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 12px}
+.stat{padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface2)}
+.stat b{display:block;font-family:var(--f-display);font-size:21px;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.25}
+
+/* PF-177 Calculator */
+.calc{padding:11px 12px;border:1px solid var(--line2);border-radius:3px;background:var(--surface2);margin:10px 0 12px}
+.calc-in{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin-bottom:9px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.calc-cell{padding:7px 8px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+.calc-cell b{display:block;font-family:var(--f-mono);font-size:13.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-cell span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.25}
+
+/* Terms comparison table */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 12px}
+.tbl th,.tbl td{text-align:left;padding:6px 6px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--muted);font-family:var(--f-display);text-transform:uppercase;letter-spacing:.07em;font-size:11.5px;border-top:0}
+.tbl td.now{color:var(--tr-pf177);font-weight:500}
+
+/* Charts & structural issues */
+.chart{width:100%;height:auto;display:block;margin-top:4px}
+.chart text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.note{font-size:12.5px;color:var(--muted);line-height:1.45}
+.issue{border-top:1px solid var(--line);padding:9px 0}
+.issue b{display:block;margin-bottom:3px;font-weight:600}
+.issue .note{display:block;max-width:64ch}
+
+/* Stacked sector allocation bar */
+.stackbar{display:flex;height:11px;border-radius:2px;overflow:hidden;gap:1px;margin:8px 0 6px}
+.stackbar i{display:block;height:100%}
+
+/* PF-177 84-company compact registry rows */
+.reglist{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.reglist button{width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;padding:7px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+.reglist button:hover{background:var(--surface2)}
+.reglist .rn{font-weight:500;font-size:13px;line-height:1.3}
+.reglist .rp{font-family:var(--f-mono);font-size:12px;color:var(--tr-pf177);white-space:nowrap;font-variant-numeric:tabular-nums}
+.reglist .rm{grid-column:1/3;font-size:11.5px;color:var(--muted);line-height:1.35}
+
+@media (max-width:600px){.rname{display:none}}
+@media (max-width:960px){
+  html,body{height:auto}
+  .app{height:auto;display:block}
+  .main{display:block}
+  .mapwrap{height:min(64vh,540px)}
+  .panel{border-left:0;border-top:1px solid var(--line)}
+  .body{overflow:visible;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .search,.tabs{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .kpis{margin-left:0;gap:8px 18px}
+  .kpi{max-width:155px}
+  .brand h1{font-size:24px}
+  .kpi b{font-size:20px}
+  .chip{padding:4px 7px;font-size:11px;gap:4px}
+  .sheet:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px;align-items:center;position:absolute;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:10px;padding:9px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--surface);font-size:12.5px;box-shadow:var(--shadow)}
+  .sheet b{grid-column:1;min-width:0;overflow-wrap:anywhere}
+  .sheet span{grid-column:1;grid-row:2;color:var(--muted);font-size:12px}
+  .sheet button{grid-row:1/3;border:1px solid var(--line2);border-radius:3px;background:transparent;padding:7px 10px}
+  .sheet #sheetgo{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:500}
+  .mapwrap.has-sheet .legend{display:none}
+}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Uzbekistan Privatization Atlas</h1>
+      <p id="asof"></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </header>
+  <div class="main">
+    <section class="mapwrap" id="mapwrap" aria-label="Interactive map of Uzbekistan privatization entities, real estate and land">
+      <svg id="map" role="img" aria-label="Interactive map of Uzbekistan privatization deals, real estate and regional land allocations"></svg>
+      <div class="layers" id="layers"></div>
+      <div class="zoom">
+        <button id="zin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button>
+        <button id="zout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10"/></svg></button>
+        <button id="zfit" title="Fit Uzbekistan" aria-label="Fit Uzbekistan"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+        <button id="ztash" title="Zoom to Tashkent metro cluster" aria-label="Zoom to Tashkent metro cluster"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4.5"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></button>
+        <button id="ztheme" title="Toggle dark or light theme" aria-label="Toggle dark or light theme"><svg id="theme-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></button>
+      </div>
+      <details class="legend" id="legend" open>
+        <summary>Legend</summary>
+        <div class="lg" id="lg"></div>
+      </details>
+      <div class="sheet" id="sheet" hidden><b id="sheetn"></b><span id="sheets"></span><button id="sheetgo">Details</button><button id="sheetx" aria-label="Clear selection">×</button></div>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+    <aside class="panel" id="panel">
+      <div class="search"><input id="q" type="search" placeholder="Search deals, STIR ID, regions, decrees…" aria-label="Search the privatization atlas"><span class="kbd">/</span></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="body" id="body"></div>
+    </aside>
+  </div>
+</div>
+
+<script>const BASE=/*BASE*/;</script>
+<script>const DATA=/*DATA*/;</script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const sv=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KX=Math.cos(41*Math.PI/180)*100;
+const P=(lon,lat)=>[(lon-56)*KX,(46-lat)*100];
+const fmtN=(v,d=1)=>v==null?'n/a':Number(v).toLocaleString('en-US',{maximumFractionDigits:d});
+const fmtHa=h=>h==null?'':h>=1000?`${fmtN(h,0)} ha`:h>=10?`${fmtN(h,1)} ha`:`${fmtN(h,2)} ha`;
+const fmtVal=m=>m==null?'':m>=1000?`$${(m/1000).toFixed(m>=10000?0:1)}B`:`$${fmtN(m,0)}M`;
+
+const map=$('#map'),wrap=$('#mapwrap'),tip=$('#tip'),body=$('#body');
+const narrow=()=>matchMedia('(max-width:960px)').matches;
+
+/* ---------- theme switcher ---------- */
+const root=document.documentElement;
+const qp=new URLSearchParams(location.search);
+try{const saved=qp.get('theme')||localStorage.getItem('uz-priv-theme');if(saved==='light'||saved==='dark')root.dataset.theme=saved}catch(e){}
+function isLight(){return root.dataset.theme==='light'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: light)').matches)}
+function syncThemeIcon(){
+  $('#theme-ic').innerHTML=isLight()
+    ?'<path d="M12.5 9.8A5.2 5.2 0 0 1 6.2 3.5a5.5 5.5 0 1 0 6.3 6.3Z"/>'
+    :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/>';
+}
+$('#ztheme').onclick=()=>{const next=isLight()?'dark':'light';root.dataset.theme=next;try{localStorage.setItem('uz-priv-theme',next)}catch(e){}syncThemeIcon()};
+syncThemeIcon();
+
+/* ---------- SVG defs & layer groups ---------- */
+const defs=sv('defs',{},map);
+const pat=sv('pattern',{id:'agro-hatch',width:'7',height:'7',patternUnits:'userSpaceOnUse',patternTransform:'rotate(-45)'},defs);
+sv('line',{x1:'0',y1:'0',x2:'0',y2:'7',stroke:'var(--tr-land)','stroke-width':'1.6','stroke-opacity':'0.48'},pat);
+
+const world=sv('g',{},map);
+const gBase=sv('g',{},world),gRegs=sv('g',{},world),gUzOut=sv('g',{},world),gGeo=sv('g',{},world),gMk=sv('g',{},world);
+
+const TRACK={
+  pf177:{n:'PF-177 Stakes (Aug 2026)',short:'PF-177',col:'var(--tr-pf177)'},
+  pf70:{n:'PF-70 Tenders & 10 TPPs',short:'PF-70 / TPPs',col:'var(--tr-pf70)'},
+  uznif:{n:'UzNIF & IPO Pipeline',short:'UzNIF / IPO',col:'var(--tr-uznif)'},
+  land:{n:'Land & Real Estate',short:'Land & RE',col:'var(--tr-land)'},
+  completed:{n:'Completed Deals (2021–26)',short:'Completed',col:'var(--tr-completed)'},
+  contested:{n:'Reversed / Contested',short:'Reversed',col:'var(--tr-contested)'}
+};
+const SECTOR={
+  finance:{n:'Banking & Finance',col:'var(--sec-finance)'},
+  energy:{n:'Power & Energy',col:'var(--sec-energy)'},
+  industry:{n:'Industry, Mining & Auto',col:'var(--sec-industry)'},
+  transport:{n:'Aviation, Rail & Telecom',col:'var(--sec-transport)'},
+  realestate:{n:'Real Estate, Land & Tourism',col:'var(--sec-realestate)'},
+  agro:{n:'Chemicals & Agribusiness',col:'var(--sec-agro)'}
+};
+const KIND_LBL={
+  corp:'State corporate stake',tpp:'Thermal power plant',ipo:'UzNIF / IPO flagship',
+  land:'Land privatization zone',re:'PF-177 real estate complex',fez:'FEZ & regional land corridor',
+  done:'Completed privatization',alert:'Reversed / contested deal',region:'Administrative region'
+};
+
+const ALL_DEALS=[...DATA.entities,...DATA.land,...DATA.precedents];
+const regById=new Map(DATA.regions.map(r=>[r.id,r]));
+const reg=new Map(),marks=[];
+let view={k:1,tx:0,ty:0},k0=1,sel=null,selMark=null,lastW=0,lastH=0;
+
+/* ---------- base map & clickable 14 Uzbekistan regions ---------- */
+const ringD=r=>{let d='';for(let i=0;i<r.length;i+=2){const p=P(r[i],r[i+1]);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d};
+BASE.countries.filter(c=>c.n!=='Uzbekistan').forEach(c=>sv('path',{class:'c-land',d:c.r.map(r=>ringD(r)+'Z').join('')},gBase));
+BASE.countries.filter(c=>c.n==='Uzbekistan').forEach(c=>{const d=c.r.map(r=>ringD(r)+'Z').join('');sv('path',{class:'c-uz-bg',d},gBase);sv('path',{class:'c-uz-outer',d},gUzOut)});
+
+const maxRegLand=Math.max(...DATA.regions.map(r=>r.landHa));
+(BASE.regions||[]).forEach(rb=>{
+  const info=regById.get(rb.id);
+  const d=rb.r.map(r=>ringD(r)+'Z').join('');
+  const g=sv('g',{class:'reg','data-id':rb.id},gRegs);
+  const frac=info?info.landHa/maxRegLand:0.2;
+  const op=(0.11+frac*0.29).toFixed(2);
+  g.style.setProperty('--reg-fill','var(--tr-land)');
+  g.style.setProperty('--reg-op',op);
+  sv('path',{d},g);
+  if(rb.id==='reg-syrdarya')sv('path',{class:'pilot-hatch',d},g);
+  const b0=P(rb.b[0],rb.b[3]),b1=P(rb.b[2],rb.b[1]);
+  const pt=P(rb.c[0],rb.c[1]);
+  /* subtle region name label at center (skip tiny crowded central oblasts at national zoom) */
+  if(!['reg-tashkent-city','reg-syrdarya','reg-andijan','reg-tashkent-region'].includes(rb.id)){
+    const lg=sv('g',{},gGeo);
+    const t=sv('text',{class:'rname'},lg);t.textContent=rb.n.replace(' Region','');
+    marks.push({g:lg,x:pt[0],y:pt[1],ox:0,oy:0,isRegLbl:true});
+  }
+  reg.set(rb.id,{kind:'region',item:info||{id:rb.id,name:rb.n},node:g,bbox:[b0[0],b0[1],b1[0],b1[1]],pt});
+  hook(g,rb.id);
+});
+
+BASE.lakes.forEach(l=>sv('path',{class:'lake',d:ringD(l.r)+'Z'},gGeo));
+BASE.rivers.forEach(l=>sv('path',{class:'river',d:ringD(l.r)},gGeo));
+[['Kazakhstan',64.6,45.4],['Turkmenistan',59.4,39.5],['Afghanistan',66.6,36.5],['Tajikistan',70.9,38.7],['Kyrgyzstan',74.4,41.5],['Uzbekistan',62.4,43.1,1]].forEach(c=>{
+  const p=P(c[1],c[2]);const g=sv('g',{},gGeo);sv('text',{class:'cname'+(c[3]?' uz':'')},g).textContent=c[0];marks.push({g,x:p[0],y:p[1],ox:0,oy:0});
+});
+
+/* ---------- markers ---------- */
+function mk(kind,it,cls,pri,tier,draw){
+  const p=P(it.lon,it.lat),g=sv('g',{class:`mk kind-${kind} ${cls||''}`},gMk);
+  const r=draw(g)||6,label=it.short||it.name;
+  if(it.id)sv('circle',{class:'halo',r:r+5.5},g);
+  const t=sv('text',{x:r+5,y:4},g);t.textContent=label;
+  const m={g,x:p[0],y:p[1],r,t,pri,tier,len:label.length,label:true,kind,track:it.track||null,ox:0,oy:0,hit:!!it.id};
+  marks.push(m);
+  if(it.id){reg.set(it.id,{kind,item:it,node:g,pt:p,mark:m});hook(g,it.id)}
+}
+
+BASE.cities.forEach(c=>{
+  const uz=c.c==='Uzbekistan';
+  if(!uz&&!['Shymkent','Osh','Khujand','Dushanbe','Bishkek','Ashgabat'].includes(c.n))return;
+  const big=c.n==='Tashkent',mid=uz&&['Samarkand','Bukhara','Nukus','Andijan','Namangan','Fargona','Navoi','Qarshi','Termiz','Urgentch','Jizzax','Guliston'].includes(c.n);
+  if(!big&&!mid&&uz)return;
+  mk('city',{lat:c.y,lon:c.x,name:c.n},big?'cap':'',big?0:mid?7:9,big?0:mid?1:2,g=>{sv('circle',{r:big?3:2},g);return 3});
+});
+
+function hexPath(r){
+  let pts=[];for(let i=0;i<6;i++){const a=(i*60-30)*Math.PI/180;pts.push(`${(Math.cos(a)*r).toFixed(1)},${(Math.sin(a)*r).toFixed(1)}`)}
+  return 'M'+pts.join('L')+'Z';
+}
+
+ALL_DEALS.forEach(d=>{
+  const cls=`tr-${d.track} sec-${d.sector}`;
+  const isMega=(d.valM||0)>=500||(d.ha||0)>=500||d.id==='pf-turonbank'||d.id==='pf-uzexpocentre'||d.id==='x-fnpz'||d.id==='x-saneg-aktiv'||d.id==='c-mobiuz'||d.id==='u-uznif';
+  const pri=d.id==='u-uznif'||d.id==='l-syrdarya-agro'||d.id==='pf-turonbank'||d.id==='pf-uzexpocentre'||d.id==='t-uzauto'||d.id==='x-fnpz'?1:isMega?2:(d.valM||0)>=100?4:6;
+  const tier=pri<=2?0:pri<=4?1:2;
+
+  mk(d.kind,d,cls,pri,tier,g=>{
+    /* Proportional dashed cadastral land ring when land area is present */
+    if(d.ha&&d.ha>=10){
+      const lr=Math.min(18,Math.max(9.5,6.5+Math.log10(d.ha)*2.4));
+      sv('circle',{class:'land-area',r:lr.toFixed(1)},g);
+    }
+    if(d.kind==='tpp'){
+      const s=d.valM>=400?6.8:5.6;
+      sv('path',{class:'shape',d:`M0,${-s}L${s},0L0,${s}L${-s},0Z`},g);
+      return s+1;
+    }
+    if(d.kind==='ipo'){
+      const s=d.valM>=2000?7.6:d.valM>=1000?6.6:5.8;
+      sv('path',{class:'shape',d:hexPath(s)},g);
+      return s+1;
+    }
+    if(d.kind==='land'||d.kind==='fez'||d.kind==='re'){
+      const s=d.kind==='land'?6.2:d.kind==='fez'?5.4:4.9;
+      sv('rect',{class:'shape',x:-s,y:-s,width:s*2,height:s*2,rx:d.kind==='re'?2:1},g);
+      if(d.kind==='land'||d.kind==='fez'){
+        sv('path',{d:`M${-s*.55},0H${s*.55}M0,${-s*.55}V${s*.55}`,stroke:'var(--halo)','stroke-width':'1.15'},g);
+      }
+      return s+1.2;
+    }
+    if(d.kind==='done'){
+      const s=d.valM>=200?6.6:5.5;
+      sv('path',{class:'shape',d:`M0,${-s}L${(s*.95).toFixed(1)},${(s*.75).toFixed(1)}H${(-s*.95).toFixed(1)}Z`},g);
+      return s+1;
+    }
+    if(d.kind==='alert'){
+      const s=7.2;
+      sv('path',{class:'shape',d:`M0,${-s}L${s},0L0,${s}L${-s},0Z`},g);
+      sv('path',{d:'M0,-3.2V0.9M0,2.7V3.7',stroke:'var(--halo)','stroke-width':'1.6','stroke-linecap':'round'},g);
+      return s+1.2;
+    }
+    /* Corporate stakes: proportional circles; dashed control ring when >=90% stake offered */
+    const r=Math.min(8.2,Math.max(4.1,3.8+Math.sqrt(Math.max(d.valM||12,8))*.18));
+    if(d.pct>=90)sv('circle',{class:'ring',r:(r+2.4).toFixed(1)},g);
+    sv('circle',{class:'shape',r:r.toFixed(1)},g);
+    return d.pct>=90?r+2.4:r;
+  });
+});
+
+/* ---------- pan, zoom, de-overlap & smart label placement ---------- */
+function size(){const r=wrap.getBoundingClientRect();map.setAttribute('viewBox',`0 0 ${Math.max(r.width,1)} ${Math.max(r.height,1)}`);return r}
+function place(m){const s=1/view.k;m.g.setAttribute('transform',`translate(${(m.x+m.ox*s).toFixed(2)},${(m.y+m.oy*s).toFixed(2)}) scale(${s.toFixed(5)})`)}
+function apply(){
+  world.setAttribute('transform',`translate(${view.tx.toFixed(2)},${view.ty.toFixed(2)}) scale(${view.k.toFixed(5)})`);
+  for(const m of marks)place(m);
+  clearTimeout(apply.t);apply.t=setTimeout(settle,65);
+}
+const isHidden=m=>(m.track&&map.classList.contains('hide-'+m.track))||m.g.classList.contains('off');
+function settle(){
+  const k=view.k,z=k/k0,R=wrap.getBoundingClientRect(),act=[];
+  const maxOff=R.width<600?22:34;
+  for(const m of marks){if(!m.hit)continue;m.ox=m.oy=0;if(isHidden(m))continue;m.sx=m.x*k+view.tx;m.sy=m.y*k+view.ty;act.push(m)}
+  for(let it=0;it<10;it++){let mv=false;
+    for(let i=0;i<act.length;i++)for(let j=0;j<i;j++){
+      const a=act[i],b=act[j];let dx=a.sx+a.ox-b.sx-b.ox,dy=a.sy+a.oy-b.sy-b.oy,d=Math.hypot(dx,dy);const mn=(a.r+b.r)*.85+1.2;
+      if(d<mn){if(d<.5){const an=(i*2.39996);dx=Math.cos(an);dy=Math.sin(an);d=1}const ps=(mn-d)/2,ux=dx/d,uy=dy/d;a.ox+=ux*ps;a.oy+=uy*ps;b.ox-=ux*ps;b.oy-=uy*ps;mv=true}}
+    for(const m of act){const o=Math.hypot(m.ox,m.oy);if(o>maxOff){m.ox=m.ox/o*maxOff;m.oy=m.oy/o*maxOff}}
+    if(!mv)break}
+  for(const m of act)place(m);
+  const boxes=[];
+  for(const m of act)boxes.push([m.sx+m.ox-m.r,m.sy+m.oy-m.r,m.r*2,m.r*2,m]);
+  const free=(bx,by,w,h,self)=>bx>=8&&by>=48&&bx+w<=R.width-48&&by+h<=R.height-10&&!boxes.some(b=>b[4]!==self&&bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+b[3]&&by+h>b[1]);
+  const ms=marks.filter(m=>m.label).sort((a,b)=>(a===selMark?-1:b===selMark?1:a.pri-b.pri));
+  for(const m of ms){
+    const sx=m.x*k+view.tx+m.ox,sy=m.y*k+view.ty+m.oy;
+    let show=m===selMark||m.tier===0||(m.tier===1&&z>=1.55)||(m.tier===2&&z>=2.7);
+    if(isHidden(m)||sx<-40||sy<-20||sx>R.width+40||sy>R.height+20)show=false;
+    if(show){
+      const w=m.len*6.1+5,h=13;let ok=false;
+      for(const o of [[m.r+5,4,'start'],[-(m.r+5),4,'end'],[0,-(m.r+6),'middle'],[0,m.r+14,'middle']]){
+        const bx=o[2]==='start'?sx+o[0]:o[2]==='end'?sx+o[0]-w:sx-w/2,by=sy+o[1]-10;
+        if(free(bx,by,w,h,m)){boxes.push([bx,by,w,h,m]);m.t.setAttribute('x',o[0]);m.t.setAttribute('y',o[1]);m.t.setAttribute('text-anchor',o[2]);ok=true;break}
+      }
+      show=ok||m===selMark;
+    }
+    m.g.classList.toggle('lh',!show);
+  }
+}
+
+let anim=0;
+function go(k,tx,ty,ms){
+  cancelAnimationFrame(anim);const a={...view},t0=performance.now();
+  if(!ms||matchMedia('(prefers-reduced-motion: reduce)').matches){view={k,tx,ty};apply();return}
+  const step=t=>{let u=Math.min(1,(t-t0)/ms);u=1-Math.pow(2,-9*u);if(t-t0>=ms)u=1;
+    const kk=a.k*Math.pow(k/a.k,u);view={k:kk,tx:a.tx+(tx-a.tx)*u,ty:a.ty+(ty-a.ty)*u};apply();if(u<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+function fitBox(b,pad,ms,maxk){
+  const r=size(),w=Math.max(b[2]-b[0],1),h=Math.max(b[3]-b[1],1);
+  let k=Math.min((r.width-pad*2)/w,(r.height-pad*2)/h);if(maxk)k=Math.min(k,maxk);
+  go(k,r.width/2-(b[0]+b[2])/2*k,r.height/2-(b[1]+b[3])/2*k,ms);
+}
+const UZ=[...P(55.7,45.7),...P(73.3,37.0)];
+const baseK=r=>{const pad=r.width<600?14:38;return Math.min((r.width-pad*2)/(UZ[2]-UZ[0]),(r.height-pad*2)/(UZ[3]-UZ[1]))};
+function fit(ms){const r=size();k0=baseK(r);lastW=r.width;lastH=r.height;go(k0,r.width/2-(UZ[0]+UZ[2])/2*k0,r.height/2-(UZ[1]+UZ[3])/2*k0,ms)}
+function zoomAt(f,cx,cy,ms){const k=Math.max(k0*.65,Math.min(k0*45,view.k*f));const wx=(cx-view.tx)/view.k,wy=(cy-view.ty)/view.k;go(k,cx-wx*k,cy-wy*k,ms)}
+
+map.addEventListener('wheel',e=>{e.preventDefault();const r=map.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const ptrs=new Map();let moved=0,pinch=0;
+map.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(ptrs.size===2){const a=[...ptrs.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+window.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){map.classList.add('drag');tip.hidden=true}
+  if(ptrs.size===1){if(moved>4){cancelAnimationFrame(anim);view.tx+=dx;view.ty+=dy;apply()}}
+  else if(ptrs.size===2){const a=[...ptrs.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),r=map.getBoundingClientRect();
+    if(pinch)zoomAt(d/pinch,(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top);pinch=d}
+});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;if(!ptrs.size)setTimeout(()=>map.classList.remove('drag'),0)};
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+map.addEventListener('click',e=>{if(moved>4)return;if(!e.target.closest('[data-id]'))select(null)});
+$('#zin').onclick=()=>{const r=size();zoomAt(1.65,r.width/2,r.height/2,220)};
+$('#zout').onclick=()=>{const r=size();zoomAt(1/1.65,r.width/2,r.height/2,220)};
+$('#zfit').onclick=()=>fit(360);
+$('#ztash').onclick=()=>{const r=size(),pt=P(69.28,41.31),k=k0*8.5;go(k,r.width/2-pt[0]*k,r.height/2-pt[1]*k,420)};
+
+let rsz;new ResizeObserver(()=>{clearTimeout(rsz);rsz=setTimeout(()=>{
+  const r=size();if(Math.abs(r.width-lastW)<1&&Math.abs(r.height-lastH)<1)return;
+  const cx=(lastW/2-view.tx)/view.k,cy=(lastH/2-view.ty)/view.k,z=view.k/k0;cancelAnimationFrame(anim);
+  k0=baseK(r);lastW=r.width;lastH=r.height;const k=k0*z;view={k,tx:r.width/2-cx*k,ty:r.height/2-cy*k};apply()},90)}).observe(wrap);
+
+/* Keyboard shortcuts: Escape clears selection, / focuses search */
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&sel)select(null);
+  if(e.key==='/'&&document.activeElement!==$('#q')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}
+});
+
+/* ---------- hover & select ---------- */
+function summary(o){
+  const it=o.item;
+  if(o.kind==='region'){
+    return `${fmtN(it.landHa,1)} ha PF-177 land · ${it.reTotal} properties · ${it.stakes} stakes`+(it.agroPilotHa?` · +365k ha farm pilot`:'');
+  }
+  const bits=[];
+  if(it.pct!=null)bits.push(`${it.pct}% stake`);
+  if(it.ha!=null)bits.push(fmtHa(it.ha));
+  if(it.valTxt)bits.push(it.valTxt);
+  else if(it.valM)bits.push(fmtVal(it.valM));
+  if(it.region)bits.push(it.region);
+  return bits.slice(0,3).join(' · ');
+}
+function hook(g,id){
+  g.setAttribute('data-id',id);
+  g.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='touch')return;
+    const o=reg.get(id);
+    tip.innerHTML=`<b>${esc(o.item.name)}</b><span>${esc(summary(o))}</span>`;
+    tip.hidden=false;
+  });
+  g.addEventListener('pointermove',e=>{
+    if(tip.hidden)return;
+    const r=wrap.getBoundingClientRect();
+    let x=e.clientX-r.left+14,y=e.clientY-r.top+14;
+    if(x+300>r.width)x=Math.max(6,x-310);
+    if(y+80>r.height)y=Math.max(6,y-90);
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  });
+  g.addEventListener('pointerleave',()=>tip.hidden=true);
+  g.addEventListener('click',e=>{if(moved>4)return;e.stopPropagation();select(id,oIsReg(id)?true:false)});
+}
+const oIsReg=id=>reg.get(id)&&reg.get(id).kind==='region';
+
+function focusOn(id,ms){
+  const o=reg.get(id);if(!o)return;
+  if(o.kind==='region'){fitBox(o.bbox,wrap.clientWidth<600?36:78,ms,k0*7);return}
+  /* Auto-unhide layer if user clicked from directory while layer chip was toggled off */
+  if(o.item.track&&map.classList.contains('hide-'+o.item.track)){
+    const cb=$('#ly-'+o.item.track);if(cb){cb.checked=true;map.classList.remove('hide-'+o.item.track)}
+  }
+  const r=size(),k=Math.max(view.k,k0*(o.item.regId==='reg-tashkent-city'?8.5:3.8));
+  go(k,r.width/2-o.pt[0]*k,r.height/2-o.pt[1]*k,ms);
+}
+function select(id,fly){
+  if(sel&&reg.get(sel))reg.get(sel).node.classList.remove('sel');
+  sel=id;selMark=null;const o=id?reg.get(id):null;
+  $('#sheet').hidden=!o;wrap.classList.toggle('has-sheet',!!o);
+  if(!o){render();settle();return}
+  o.node.classList.add('sel');
+  if(o.kind==='region')gRegs.appendChild(o.node);
+  if(o.mark){selMark=o.mark;gMk.appendChild(o.node)}
+  $('#sheetn').textContent=o.item.name;$('#sheets').textContent=summary(o);
+  if(fly!==false)focusOn(id,420);else settle();
+  if(o.kind==='region')regionDetail(o.item);else dealDetail(o);
+}
+$('#sheetgo').onclick=()=>$('#panel').scrollIntoView({behavior:'smooth',block:'start'});
+$('#sheetx').onclick=()=>select(null);
+
+/* ---------- panel state & tabs ---------- */
+const TABS=[
+  ['overview','Overview'],
+  ['directory','Directory'],
+  ['pf177','PF-177'],
+  ['land','Land & RE'],
+  ['uznif','UzNIF & IPO'],
+  ['sources','Sources']
+];
+let tab='overview',dTrack='all',dReg='all',dSort='val',pfAx='all',pfReg='all',calcVal=10,calcCur='usd';
+
+$('#tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  tab=b.dataset.t;$('#q').value='';
+  if(tab!=='directory')clearDim();
+  if(sel)select(null);else render();
+});
+$('#q').addEventListener('input',()=>{if(sel)select(null);else render()});
+
+function clearDim(){ALL_DEALS.forEach(d=>{const o=reg.get(d.id);if(o)o.node.classList.remove('dim')})}
+function syncDirDim(){
+  if(tab!=='directory'){clearDim();return}
+  ALL_DEALS.forEach(d=>{
+    const o=reg.get(d.id);if(!o)return;
+    const ok=(dTrack==='all'||d.track===dTrack)&&(dReg==='all'||d.regId===dReg);
+    o.node.classList.toggle('dim',!ok);
+  });
+}
+
+body.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');
+  if(b){select(b.dataset.go,true);if(narrow())wrap.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('.back')){select(null);return}
+  const dt=e.target.closest('[data-dt]');if(dt){dTrack=dt.dataset.dt;syncDirDim();render();return}
+  const pa=e.target.closest('[data-pa]');if(pa){pfAx=pa.dataset.pa;render();return}
+  const cc=e.target.closest('[data-cur]');if(cc){calcCur=cc.dataset.cur;renderCalc();return}
+});
+body.addEventListener('change',e=>{
+  if(e.target.id==='dreg'){dReg=e.target.value;syncDirDim();render()}
+  if(e.target.id==='dsort'){dSort=e.target.value;render()}
+  if(e.target.id==='pfreg'){pfReg=e.target.value;render()}
+});
+body.addEventListener('input',e=>{
+  if(e.target.id==='calc-v'){calcVal=Math.max(0,parseFloat(e.target.value)||0);renderCalc()}
+});
+
+function rowColor(d){return mode==='sector'?SECTOR[d.sector].col:TRACK[d.track].col}
+function swClass(d){return d.kind==='tpp'||d.kind==='alert'?' dia':d.kind==='re'||d.kind==='land'||d.kind==='fez'?' sq':''}
+function dealMetric(d){
+  if(d.ha&&d.track==='land')return fmtHa(d.ha);
+  if(d.valM&&(d.track==='completed'||d.id==='u-uznif'))return fmtVal(d.valM);
+  if(d.pct!=null)return `${d.pct}%`;
+  return d.valM?fmtVal(d.valM):'';
+}
+const row=(id,sw,name,val,sm,mini,sqCls='')=>`<li><button data-go="${id}"><span class="sw${sqCls}" style="--sc:${sw}"></span><span class="nm">${esc(name)}</span><span class="val">${esc(val||'')}</span>${sm?`<span class="sm">${esc(sm)}</span>`:''}${mini!=null?`<span class="mini" style="--sc:${sw}"><i style="width:${Math.max(3,Math.min(100,mini*100)).toFixed(0)}%"></i></span>`:''}</button></li>`;
+
+function meter(label,frac,left,right,col){
+  const pct=Math.max(1,Math.min(100,frac*100));
+  return `<div class="meter"><div class="bar" style="--mc:${col}"><i style="width:${pct.toFixed(1)}%"></i></div><div class="cap"><span>${label} <b>${frac<=1?fmtN(frac*100,frac*100<1?3:1)+'%':''}</b></span><span>${[left,right].filter(Boolean).join(' · ')}</span></div></div>`;
+}
+
+/* ---------- charts ---------- */
+function proceedsChart(){
+  const B=DATA.proceeds,W=412,H=185,l=34,r=14,t=14,b=24,n=B.length,mx=35;
+  const x=i=>l+18+(W-l-r-36)*(i/(n-1)),y=v=>t+(H-t-b)*(1-Math.min(v,mx)/mx);
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Annual privatization proceeds in trillion UZS, 2020 to 2026">`;
+  for(let v=0;v<=30;v+=10)s+=`<line class="grid" x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-6}" y="${y(v)+3}" text-anchor="end">${v}T</text>`;
+  const bw=24;
+  B.forEach((d,i)=>{
+    const cx=x(i),h=y(0)-y(d.sold);
+    const fill=d.est?'var(--tr-pf177)':'var(--tr-completed)';
+    s+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${y(d.sold).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="1.5" fill="${fill}" opacity="${d.est?.92:.82}"><title>${d.y}: ${d.sold} trillion UZS</title></rect>`;
+    s+=`<text x="${cx.toFixed(1)}" y="${(y(d.sold)-4).toFixed(1)}" text-anchor="middle" style="fill:var(--fg)">${d.sold}${d.est?'*':''}</text>`;
+    s+=`<text x="${cx.toFixed(1)}" y="${H-6}" text-anchor="middle">’${String(d.y).slice(2)}</text>`;
+  });
+  s+='</svg>';
+  return s+`<div class="lrow note" style="margin-top:5px"><span><i class="sq" style="background:var(--tr-completed)"></i>Completed annual sales (T UZS)</span><span><i class="sq" style="background:var(--tr-pf177)"></i>2026 11-mo pace (~€2.3B / 100T pipeline)</span></div>`;
+}
+
+function regionalLandBars(){
+  const sorted=DATA.regions.slice().sort((a,b)=>b.landHa-a.landHa).slice(0,7);
+  const mx=sorted[0].landHa;
+  return `<ul class="list">${sorted.map(r=>row(r.id,'var(--tr-land)',r.name,`${fmtN(r.landHa,1)} ha`,`${r.reTotal} properties (${fmtN(r.reHa,1)} ha) · ${r.stakes} stakes · ${r.readyLots} ready lots`+(r.agroPilotHa?' · +365k ha 2027 farm pilot':''),r.landHa/mx,' sq')).join('')}</ul>`;
+}
+
+/* ---------- PF-177 payment terms calculator ---------- */
+function renderCalc(){
+  const box=$('#calc-out');if(!box)return;
+  const u=calcCur==='usd'?'$':'UZS ',suf=calcCur==='usd'?'M':'B';
+  const fv=v=>`${u}${v>=100?fmtN(v,1):fmtN(v,2)}${suf}`;
+  const adv=calcVal*0.15;
+  const cashNet=calcVal*0.75,cashSave=calcVal*0.25;
+  const yr5Up=calcVal*0.35,yr5Ann=(calcVal-yr5Up)/5;
+  const yr7Up=calcVal*0.50,yr7Ann=(calcVal-yr7Up)/7;
+  document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===calcCur));
+  box.innerHTML=`
+    <div class="calc-cell"><b>${fv(adv)}</b><span>15% Advance Payment (due within 30 days; was 35%)</span></div>
+    <div class="calc-cell"><b>${fv(cashNet)}</b><span>6-Mo Full Payoff (−25% discount; saves ${fv(cashSave)})</span></div>
+    <div class="calc-cell"><b>${fv(yr5Ann)} / yr</b><span>5-Yr 0% Installment (after 35% = ${fv(yr5Up)} in 3 mo)</span></div>
+    <div class="calc-cell"><b>${fv(yr7Ann)} / yr</b><span>7-Yr 0% + Rebuild Right (after 50% = ${fv(yr7Up)} in 6 mo)</span></div>`;
+}
+
+/* ---------- detail views ---------- */
+function dealDetail(o){
+  const it=o.item;
+  const tMeta=TRACK[it.track],sMeta=SECTOR[it.sector];
+  const tags=[
+    `<span class="tag" style="--tc:${tMeta.col}">${esc(tMeta.short)}</span>`,
+    `<span class="tag" style="--tc:${sMeta.col}">${esc(sMeta.n)}</span>`,
+    `<span class="tag">${esc(KIND_LBL[o.kind])}</span>`
+  ];
+  let m='';
+  if(it.pct!=null){
+    const lbl=it.track==='uznif'?'UzNIF / IPO stake':it.track==='completed'?'Privatized stake':it.track==='contested'?'Disputed / reversed stake':'State stake offered';
+    m+=meter(lbl,it.pct/100,it.status||'',it.valTxt||fmtVal(it.valM),tMeta.col);
+  }
+  const landBox=it.ha?`<div class="statgrid" style="grid-template-columns:1fr 1fr"><div class="stat"><b style="color:var(--tr-land)">${fmtHa(it.ha)}</b><span>Associated land footprint</span></div><div class="stat"><b>${esc(it.region)}</b><span>Region (<a href="#" data-go="${it.regId}">open region dossier</a>)</span></div></div>`:'';
+  const rel=ALL_DEALS.filter(x=>x.id!==it.id&&x.regId===it.regId).slice(0,5);
+
+  body.innerHTML=`<button class="back">← Back to ${esc(TABS.find(t=>t[0]===tab)[1])}</button>
+    <h2>${esc(it.name)}</h2>
+    ${it.alt?`<div class="sub">${esc(it.alt)}</div>`:''}
+    <div class="tags">${tags.join('')}</div>
+    ${m}${landBox}
+    <dl class="facts">
+      <dt>Decree / Basis</dt><dd>${esc(it.decree)}</dd>
+      <dt>Region</dt><dd><a href="#" data-go="${it.regId}">${esc(it.region)}</a></dd>
+      ${it.valTxt?`<dt>Valuation / Scale</dt><dd>${esc(it.valTxt)}</dd>`:''}
+      ${(it.facts||[]).map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}
+    </dl>
+    ${it.risks&&it.risks.length?`<h3>Deal intelligence &amp; risk notes</h3><ul class="risks">${it.risks.map(r=>`<li class="${it.track==='contested'?'alert':''}">${esc(r)}</li>`).join('')}</ul>`:''}
+    ${rel.length?`<h3>Other mapped deals in ${esc(it.region)}</h3><ul class="list">${rel.map(x=>row(x.id,rowColor(x),x.name,dealMetric(x),`${TRACK[x.track].short} · ${x.status}`,null,swClass(x))).join('')}</ul>`:''}
+    ${it.approx?`<p class="approx"><b>Position.</b> ${esc(it.approx)}</p>`:''}
+    ${it.src&&it.src.length?`<h3>Sources</h3><ol class="src">${it.src.filter(Boolean).map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ol>`:''}`;
+  body.scrollTop=0;
+}
+
+function regionDetail(r){
+  const deals=ALL_DEALS.filter(d=>d.regId===r.id);
+  const pf84=DATA.pf177All.filter(x=>x.regId===r.id);
+  const qSum=r.land7Q.reduce((a,b)=>a+b,0)||1;
+  body.innerHTML=`<button class="back">← Back to ${esc(TABS.find(t=>t[0]===tab)[1])}</button>
+    <h2>${esc(r.name)}</h2>
+    <div class="sub">Capital: ${esc(r.cap)} · ${esc(r.fez)}</div>
+    <div class="tags">
+      <span class="tag" style="--tc:var(--tr-land)">${fmtN(r.landHa,1)} ha PF-177 land</span>
+      <span class="tag" style="--tc:var(--tr-pf177)">${r.stakes} PF-177 stakes</span>
+      <span class="tag">${r.reTotal} properties</span>
+      ${r.agroPilotHa?`<span class="tag" style="--tc:var(--sec-agro)">365,000 ha 2027 farm pilot</span>`:''}
+    </div>
+    <div class="statgrid">
+      <div class="stat"><b style="color:var(--tr-land)">${fmtN(r.landHa,1)} ha</b><span>Non-ag land (A7: ${fmtN(r.land7Ha,1)} + A7a: ${fmtN(r.land7aHa,1)})</span></div>
+      <div class="stat"><b>${r.reTotal}</b><span>RE sites (${fmtN(r.reHa,1)} ha · ${fmtN(r.reSqm/1000,1)}k m²)</span></div>
+      <div class="stat"><b style="color:var(--tr-pf177)">${r.readyLots}</b><span>Ready-made lots (A8) · ${r.relist} at 1M UZS (A9)</span></div>
+    </div>
+    <p>${esc(r.highlight)}</p>
+    <ul class="risks"><li><b>Regional spotlight:</b> ${esc(r.special)}</li></ul>
+    <h3>PF-177 Annex 7 quarterly land release (${fmtN(r.land7Ha,1)} ha)</h3>
+    <div class="stackbar" title="Q1–Q4 2026 release">
+      <i style="width:${(r.land7Q[0]/qSum*100).toFixed(1)}%;background:var(--tr-completed)"></i>
+      <i style="width:${(r.land7Q[1]/qSum*100).toFixed(1)}%;background:var(--tr-land)"></i>
+      <i style="width:${(r.land7Q[2]/qSum*100).toFixed(1)}%;background:var(--tr-pf177)"></i>
+      <i style="width:${(r.land7Q[3]/qSum*100).toFixed(1)}%;background:var(--tr-pf70)"></i>
+    </div>
+    <div class="lrow note">
+      <span>Q1: ${fmtN(r.land7Q[0],1)} ha</span><span>Q2: ${fmtN(r.land7Q[1],1)} ha</span>
+      <span>Q3: ${fmtN(r.land7Q[2],1)} ha</span><span>Q4: ${fmtN(r.land7Q[3],1)} ha</span>
+    </div>
+    <h3>Top districts by PF-177 land allocation</h3>
+    <dl class="facts">
+      ${r.topDist.map(d=>`<dt>${esc(d[0])}</dt><dd><b>${fmtN(d[1],1)} ha</b> (Annex 7 non-ag land)</dd>`).join('')}
+      <dt>RE breakdown</dt><dd>${r.reA3} standard (A3) · ${r.reA4} accelerated (A4) · ${r.reAdm} admin bldgs (A5) · ${r.reNgo} NGO-held (A5b)</dd>
+    </dl>
+    ${deals.length?`<h3>Mapped privatization deals in ${esc(r.name)} (${deals.length})</h3><ul class="list">${deals.map(d=>row(d.id,rowColor(d),d.name,dealMetric(d),`${TRACK[d.track].short} · ${d.status}`,null,swClass(d))).join('')}</ul>`:''}
+    ${pf84.length?`<h3>Official PF-177 companies in ${esc(r.name)} (${pf84.length})</h3><ul class="reglist">${pf84.map(x=>`<li><button data-go="${x.go}"><span class="rn">${esc(x.name)}</span><span class="rp">${x.pct}%</span><span class="rm">${esc(x.ax)} · STIR ${esc(x.stir)} · ${esc(x.parent)}</span></button></li>`).join('')}</ul>`:'<p class="note" style="margin-top:10px">No corporate share stakes in PF-177 Annex 2/4 for this region — activity centers on real estate, non-agricultural land, and FEZ/PF-70 assets.</p>'}
+    <h3>Sources</h3><ol class="src"><li><a href="${esc(DATA.sources[0][1])}" target="_blank" rel="noopener">${esc(DATA.sources[0][0])}</a></li><li><a href="${esc(DATA.sources[1][1])}" target="_blank" rel="noopener">${esc(DATA.sources[1][0])}</a></li></ol>`;
+  body.scrollTop=0;
+}
+
+/* ---------- main tab renderer ---------- */
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const q=$('#q').value.trim().toLowerCase(),O=DATA.overview;
+
+  if(q){
+    const hitDeals=ALL_DEALS.filter(d=>(d.name+' '+(d.alt||'')+' '+d.region+' '+d.decree+' '+d.status+' '+TRACK[d.track].n+' '+SECTOR[d.sector].n+' '+(d.facts||[]).map(f=>f[1]).join(' ')).toLowerCase().includes(q));
+    const hitRegs=DATA.regions.filter(r=>(r.name+' '+r.cap+' '+r.fez+' '+r.highlight+' '+r.topDist.map(x=>x[0]).join(' ')).toLowerCase().includes(q));
+    const hit84=DATA.pf177All.filter(x=>(x.name+' '+x.uz+' '+x.stir+' '+x.reg+' '+x.parent).toLowerCase().includes(q));
+    const total=hitDeals.length+hitRegs.length+hit84.length;
+    body.innerHTML=`<h3 style="margin-top:0">${total} match${total===1?'':'es'} for “${esc(q)}”</h3>
+      ${hitRegs.length?`<h3>Regions (${hitRegs.length})</h3><ul class="list">${hitRegs.map(r=>row(r.id,'var(--tr-land)',r.name,`${fmtN(r.landHa,1)} ha`,`${r.reTotal} properties · ${r.stakes} PF-177 stakes`,null,' sq')).join('')}</ul>`:''}
+      ${hitDeals.length?`<h3>Mapped deals &amp; land zones (${hitDeals.length})</h3><ul class="list">${hitDeals.map(d=>row(d.id,rowColor(d),d.name,dealMetric(d),`${TRACK[d.track].short} · ${d.region} · ${d.status}`,null,swClass(d))).join('')}</ul>`:''}
+      ${hit84.length?`<h3>Official PF-177 84-company registry (${hit84.length})</h3><ul class="reglist">${hit84.map(x=>`<li><button data-go="${x.go}"><span class="rn">${esc(x.name)}</span><span class="rp">${x.pct}%</span><span class="rm">${esc(x.reg)} · ${esc(x.ax)} · STIR ${esc(x.stir)} · ${esc(x.parent)}</span></button></li>`).join('')}</ul>`:''}
+      ${total?'':'<p class="note">No matches. Try a company (Turonbank, UzAuto, Uzexpocentre, Mobiuz), a region (Samarkand, Syrdarya, Karakalpakstan), a STIR tax ID, or a decree (PF-177, UzNIF).</p>'}`;
+    return;
+  }
+
+  if(tab==='overview'){
+    body.innerHTML=`<h2>${esc(O.title)}</h2>
+      ${O.lead.map(p=>`<p style="margin-top:9px">${esc(p)}</p>`).join('')}
+      <h3>Privatization sales volume, trillion UZS (2020–2026)</h3>
+      ${proceedsChart()}
+      <p class="note" style="margin-top:6px">${esc(O.chartNote)}</p>
+      <h3>Largest regional PF-177 land allocations</h3>
+      <p class="note" style="margin-bottom:6px">Click any region below or directly on the map to inspect its districts, properties, and corporate stakes.</p>
+      ${regionalLandBars()}
+      <h3>Structural dynamics &amp; governance watchpoints</h3>
+      ${O.issues.map(i=>`<div class="issue"><b>${esc(i.t)}</b><span class="note">${esc(i.d)}</span></div>`).join('')}
+      <h3>Reading the atlas</h3>
+      <p class="note">${esc(O.howto)}</p>`;
+  }else if(tab==='directory'){
+    const tOpts=[['all','All',ALL_DEALS.length],...Object.keys(TRACK).map(k=>[k,TRACK[k].short,ALL_DEALS.filter(d=>d.track===k).length])];
+    let list=ALL_DEALS.filter(d=>(dTrack==='all'||d.track===dTrack)&&(dReg==='all'||d.regId===dReg));
+    if(dSort==='val')list=list.slice().sort((a,b)=>(b.valM||0)-(a.valM||0));
+    else if(dSort==='pct')list=list.slice().sort((a,b)=>(b.pct||-1)-(a.pct||-1));
+    else if(dSort==='ha')list=list.slice().sort((a,b)=>(b.ha||-1)-(a.ha||-1));
+    else if(dSort==='reg')list=list.slice().sort((a,b)=>a.region.localeCompare(b.region)||a.name.localeCompare(b.name));
+    else list=list.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    const mxVal=Math.max(...list.map(d=>d.valM||0),1);
+    const regOpts=DATA.regions.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    body.innerHTML=`
+      <div class="filters">${tOpts.map(o=>`<button data-dt="${o[0]}" aria-pressed="${dTrack===o[0]}">${esc(o[1])} <span class="cnt">${o[2]}</span></button>`).join('')}</div>
+      <div class="ctrlrow">
+        <select id="dreg" aria-label="Filter by region"><option value="all">All 14 regions</option>${regOpts.map(r=>`<option value="${r.id}" ${dReg===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select>
+        <select id="dsort" aria-label="Sort directory">
+          <option value="val" ${dSort==='val'?'selected':''}>Sort: Scale / Value</option>
+          <option value="pct" ${dSort==='pct'?'selected':''}>Sort: State Stake %</option>
+          <option value="ha" ${dSort==='ha'?'selected':''}>Sort: Land Area (ha)</option>
+          <option value="reg" ${dSort==='reg'?'selected':''}>Sort: Region</option>
+          <option value="az" ${dSort==='az'?'selected':''}>Sort: A–Z</option>
+        </select>
+      </div>
+      <p class="note" style="margin-bottom:8px">Showing <b>${list.length}</b> mapped deals &amp; land zones. Filtering here dims non-matching markers on the map.</p>
+      <ul class="list">${list.map(d=>row(d.id,rowColor(d),d.name,dealMetric(d),`${TRACK[d.track].short} · ${d.region} · ${d.status}`,dSort==='pct'&&d.pct!=null?d.pct/100:dSort==='val'&&d.valM?Math.min(1,Math.sqrt(d.valM)/Math.sqrt(mxVal)):null,swClass(d))).join('')}</ul>`;
+    syncDirDim();
+  }else if(tab==='pf177'){
+    const regOpts=DATA.regions.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    const rows=DATA.pf177All.filter(x=>(pfAx==='all'||x.ax===pfAx)&&(pfReg==='all'||x.regId===pfReg));
+    body.innerHTML=`<h2>Presidential Decree PF-177</h2>
+      <div class="sub">Signed 28 August 2026 (effective 8 Sep 2026) · Official Lex.uz doc 8458324 · 100 trillion UZS (~€7.6B) asset drive</div>
+      <div class="statgrid">
+        <div class="stat"><b style="color:var(--tr-pf177)">84</b><span>Companies (62 Annex 2 + 22 Annex 4)</span></div>
+        <div class="stat"><b>1,242</b><span>RE sites (581 ha · 1.27M m²)</span></div>
+        <div class="stat"><b style="color:var(--tr-land)">8,000 ha</b><span>Non-ag land (+750 ready lots)</span></div>
+        <div class="stat"><b>85</b><span>Inefficient SOEs for liquidation</span></div>
+        <div class="stat"><b>84</b><span>Unsold lots from 1M UZS (A9)</span></div>
+        <div class="stat"><b style="color:var(--accent)">14T UZS</b><span>Min. 2026 budget target (€1.06B)</span></div>
+      </div>
+      <h3>Interactive PF-177 buyer terms calculator</h3>
+      <div class="calc">
+        <div class="calc-in">
+          <input id="calc-v" type="number" min="0" step="1" value="${calcVal}" aria-label="Lot purchase price">
+          <div class="seg"><button data-cur="usd" aria-pressed="${calcCur==='usd'}">$ Millions</button><button data-cur="uzs" aria-pressed="${calcCur==='uzs'}">B UZS</button></div>
+        </div>
+        <div class="calc-grid" id="calc-out"></div>
+      </div>
+      <h3>Key rule changes under PF-177</h3>
+      <table class="tbl"><thead><tr><th>Rule</th><th>Prior</th><th>PF-177 (2026)</th></tr></thead><tbody>
+        ${DATA.pf177Terms.map(t=>`<tr><td><b>${esc(t.rule)}</b><div class="note" style="font-size:11px">${esc(t.note)}</div></td><td style="color:var(--muted)">${esc(t.before)}</td><td class="now">${esc(t.now)}</td></tr>`).join('')}
+      </tbody></table>
+      <h3>Complete official 84-company registry</h3>
+      <div class="filters">
+        <button data-pa="all" aria-pressed="${pfAx==='all'}">All 84 <span class="cnt">84</span></button>
+        <button data-pa="A2" aria-pressed="${pfAx==='A2'}">Annex 2 <span class="cnt">62</span></button>
+        <button data-pa="A4" aria-pressed="${pfAx==='A4'}">Annex 4 Accelerated <span class="cnt">22</span></button>
+      </div>
+      <div class="ctrlrow" style="grid-template-columns:1fr">
+        <select id="pfreg" aria-label="Filter 84 companies by region"><option value="all">All regions (${DATA.pf177All.length} companies)</option>${regOpts.map(r=>`<option value="${r.id}" ${pfReg===r.id?'selected':''}>${esc(r.name)} (${r.stakes})</option>`).join('')}</select>
+      </div>
+      <p class="note" style="margin-bottom:6px">Showing <b>${rows.length}</b> official entities straight from Lex.uz Annexes 2 &amp; 4. Click any row to jump to its map pin.</p>
+      <ul class="reglist">${rows.map(x=>`<li><button data-go="${x.go}"><span class="rn">${esc(x.name)} <span style="color:var(--muted);font-weight:400">(${esc(x.form)})</span></span><span class="rp">${x.pct}%</span><span class="rm">${esc(x.reg)} · ${esc(x.ax)} · STIR ${esc(x.stir)} · ${esc(x.parent)}</span></button></li>`).join('')}</ul>`;
+    renderCalc();
+  }else if(tab==='land'){
+    const sortedLand=DATA.land.slice().sort((a,b)=>(b.ha||0)-(a.ha||0));
+    const sortedRegs=DATA.regions.slice().sort((a,b)=>b.landHa-a.landHa);
+    const mxR=sortedRegs[0].landHa;
+    body.innerHTML=`<h2>Land &amp; Real Estate Privatization</h2>
+      <p class="note" style="margin-top:6px">Uzbekistan separates land privatization into three legal regimes: non-agricultural urban/industrial auctions (PF-177’s ~8,000 ha), buildings with attached parcels (PF-177’s 1,242 properties across 581 ha), and the landmark 2027 Syrdarya 365,000 ha agricultural land pilot.</p>
+      <div class="statgrid">
+        <div class="stat"><b style="color:var(--tr-land)">7,999.9 ha</b><span>PF-177 non-ag land (6,615.6 A7 + 1,384.3 A7a)</span></div>
+        <div class="stat"><b>580.8 ha</b><span>Land under 1,242 RE objects (1.27M m² bldgs)</span></div>
+        <div class="stat"><b style="color:var(--sec-agro)">365,000 ha</b><span>Syrdarya farmland pilot (starts 2027)</span></div>
+      </div>
+      <h3>Mapped land zones, mega-parcels &amp; FEZs (${sortedLand.length})</h3>
+      <ul class="list">${sortedLand.map(d=>row(d.id,'var(--tr-land)',d.name,fmtHa(d.ha),`${d.region} · ${d.status}`,null,' sq')).join('')}</ul>
+      <h3>All 14 regions — exact PF-177 land &amp; property ledger</h3>
+      <p class="note" style="margin-bottom:6px">Click any region to zoom in and view its quarterly release schedule and top districts.</p>
+      <ul class="list">${sortedRegs.map(r=>row(r.id,'var(--tr-land)',r.name,`${fmtN(r.landHa,1)} ha`,`${r.reTotal} RE sites (${fmtN(r.reHa,1)} ha) · ${r.readyLots} ready lots · ${r.relist} at 1M UZS`,r.landHa/mxR,' sq')).join('')}</ul>`;
+  }else if(tab==='uznif'){
+    const list=DATA.entities.filter(d=>d.track==='uznif');
+    body.innerHTML=`<h2>UzNIF &amp; Flagship IPO Pipeline</h2>
+      <p style="margin-top:7px">Managed by <b>Franklin Templeton</b>, the National Investment Fund of Uzbekistan (<b>UzNIF</b>) completed Uzbekistan’s first-ever international equity offering on <b>18 May 2026</b> — dual-listing GDRs on the London Stock Exchange ($25.00/GDR) and ordinary shares in Tashkent.</p>
+      <div class="statgrid">
+        <div class="stat"><b style="color:var(--tr-uznif)">$1.95B</b><span>UzNIF IPO market cap (May 2026)</span></div>
+        <div class="stat"><b>~$604M</b><span>Raised via ~35% secondary float</span></div>
+        <div class="stat"><b>13 SOEs</b><span>25–40% stakes (trimmed from 18)</span></div>
+      </div>
+      <h3>UzNIF sector allocation (May 2026 prospectus)</h3>
+      <div class="stackbar">
+        <i style="width:32%;background:var(--sec-transport)" title="Transportation 32%"></i>
+        <i style="width:19%;background:var(--sec-energy)" title="Energy 19%"></i>
+        <i style="width:15%;background:var(--tr-completed)" title="Telecoms 15%"></i>
+        <i style="width:15%;background:var(--tr-land)" title="Utilities 15%"></i>
+        <i style="width:13%;background:var(--sec-finance)" title="Banking & Finance 13%"></i>
+        <i style="width:6%;background:var(--muted)" title="Other ~5%"></i>
+      </div>
+      <div class="lrow note">
+        <span><i class="sq" style="background:var(--sec-transport)"></i>Transport 32%</span>
+        <span><i class="sq" style="background:var(--sec-energy)"></i>Energy 19%</span>
+        <span><i class="sq" style="background:var(--tr-completed)"></i>Telecom 15%</span>
+        <span><i class="sq" style="background:var(--tr-land)"></i>Utilities 15%</span>
+        <span><i class="sq" style="background:var(--sec-finance)"></i>Finance 13%</span>
+      </div>
+      <p class="note" style="margin-top:8px"><b>Cornerstone investors:</b> BlackRock, Franklin Resources, Redwheel, and Allan &amp; Gill Gray Foundation. Uzbekistan Airports and UzPost were carved out prior to listing.</p>
+      <h3>UzNIF holdings &amp; 12 direct IPO flagships (${list.length} mapped)</h3>
+      <ul class="list">${list.map(d=>row(d.id,'var(--tr-uznif)',d.name,d.valM>=1000?fmtVal(d.valM):`${d.pct}%`,`${d.region} · ${d.status}`,d.pct/100)).join('')}</ul>`;
+  }else{
+    body.innerHTML=`<h2>Sources &amp; Methodology</h2>
+      ${DATA.method.map(p=>`<p style="margin-top:8px" class="note">${p}</p>`).join('')}
+      <h3>Primary &amp; international sources (${DATA.sources.length})</h3>
+      <ol class="src">${DATA.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ol>`;
+  }
+  body.scrollTop=0;
+}
+
+/* ---------- top layer chips & legend ---------- */
+const LAY=[
+  ['pf177','PF-177 Stakes',1,DATA.entities.filter(d=>d.track==='pf177').length,'<circle cx="6" cy="6" r="4.3" fill="var(--tr-pf177)"/>'],
+  ['pf70','PF-70 & TPPs',1,DATA.entities.filter(d=>d.track==='pf70').length,'<path d="M6 1L11 6L6 11L1 6Z" fill="var(--tr-pf70)"/>'],
+  ['uznif','UzNIF & IPOs',1,DATA.entities.filter(d=>d.track==='uznif').length,'<polygon points="6,1 10.5,3.5 10.5,8.5 6,11 1.5,8.5 1.5,3.5" fill="var(--tr-uznif)"/>'],
+  ['land','Land & RE',1,DATA.land.length,'<rect x="1.8" y="1.8" width="8.4" height="8.4" rx="1.2" fill="var(--tr-land)"/>'],
+  ['regions','Regions & Land',1,14,'<rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="var(--tr-land)" stroke-width="1.5"/><path d="M6 1.5v9M1.5 6h9" stroke="var(--tr-land)" stroke-width="1.1"/>'],
+  ['completed','Completed',0,DATA.precedents.filter(d=>d.track==='completed').length,'<path d="M6 1.2L10.8 10H1.2Z" fill="var(--tr-completed)"/>'],
+  ['contested','Reversed',0,DATA.precedents.filter(d=>d.track==='contested').length,'<path d="M6 1L11 6L6 11L1 6Z" fill="var(--tr-contested)"/>']
+];
+$('#layers').innerHTML=LAY.map(l=>`<label class="chip"><input type="checkbox" id="ly-${l[0]}" data-l="${l[0]}" ${l[2]?'checked':''}><svg viewBox="0 0 12 12" aria-hidden="true">${l[4]}</svg>${esc(l[1])} <span class="cnt">${l[3]}</span></label>`).join('');
+LAY.forEach(l=>{if(!l[2])map.classList.add('hide-'+l[0])});
+$('#layers').addEventListener('change',e=>{
+  const ly=e.target.dataset.l;if(!ly)return;
+  map.classList.toggle('hide-'+ly,!e.target.checked);
+  settle();
+});
+
+let mode='track';
+function legend(){
+  const items=mode==='track'
+    ?Object.keys(TRACK).map(k=>`<span><i style="background:${TRACK[k].col}"></i>${esc(TRACK[k].short)}</span>`).join('')
+    :Object.keys(SECTOR).map(k=>`<span><i style="background:${SECTOR[k].col}"></i>${esc(SECTOR[k].n)}</span>`).join('');
+  $('#lg').innerHTML=`
+    <div><div class="lhead">Colour deals by</div><div class="seg"><button data-m="track" aria-pressed="${mode==='track'}">Deal Track</button><button data-m="sector" aria-pressed="${mode==='sector'}">Sector</button></div></div>
+    <div><div class="lhead">${mode==='track'?'Privatization track & status':'Economic sector'}</div><div class="lrow">${items}</div></div>
+    <div><div class="lhead">Shapes &amp; regional land layer</div>
+      <div class="note" style="font-size:11.5px;line-height:1.4">Circle: corporate stake (dashed ring = 90–100% control). Diamond: thermal power plant. Hexagon: UzNIF / IPO flagship. Square + dashed halo: land parcel / FEZ sized by hectares. Triangle: closed precedent.</div>
+      <div class="lrow" style="margin-top:5px"><span><i class="sq" style="background:var(--tr-land);opacity:.45"></i>Darker region = more PF-177 land (208–1,246 ha)</span><span><i class="hatch"></i>Syrdarya 365k ha farmland pilot</span></div>
+    </div>`;
+}
+$('#lg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-m]');if(!b)return;
+  mode=b.dataset.m;map.classList.toggle('mode-sector',mode==='sector');
+  legend();if(!sel)render();
+});
+
+if(narrow())$('#legend').open=false;
+$('#asof').textContent=DATA.asof;
+$('#kpis').innerHTML=DATA.kpi.map(k=>`<div class="kpi"><b>${esc(k.v)}<small>${esc(k.u||'')}</small></b><span>${esc(k.l)}</span></div>`).join('');
+legend();render();fit(0);
+if(qp.get('tab')&&TABS.some(t=>t[0]===qp.get('tab'))){tab=qp.get('tab');render()}
+if(qp.get('id')&&reg.has(qp.get('id'))){select(qp.get('id'),true)}
+if(qp.get('zoom')==='tashkent'){$('#ztash').click()}
+})();
+</script>

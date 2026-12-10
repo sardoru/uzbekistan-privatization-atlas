@@ -1,0 +1,9 @@
+# Only the built standalone atlas and public share/icon assets ship to Vercel.
+src/
+scripts/
+docs/
+dist/
+README.md
+.gitignore
+.impeccable/
+node_modules/
