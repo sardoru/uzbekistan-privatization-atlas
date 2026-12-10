@@ -132,11 +132,16 @@ a:hover{opacity:.88}
 
 /* Track vs Sector marker color system */
 .mk{cursor:pointer}
-.mk text{font-family:var(--f-body);font-size:11px;font-weight:500;fill:var(--fg);paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.mk .hit{fill:transparent;stroke:none;pointer-events:all}
+.mk text{font-family:var(--f-body);font-size:11px;font-weight:500;fill:var(--fg);paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round;pointer-events:auto;cursor:pointer;transition:fill .12s ease}
+.mk:not(.city):hover text{fill:var(--accent)}
+.mk:not(.city):hover .shape{filter:brightness(1.18)}
+.mk:not(.city):hover .hover-ring{opacity:.9}
+.mk .hover-ring{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:0;pointer-events:none;transition:opacity .12s ease}
 .mk.city{cursor:default;pointer-events:none}
-.mk.city circle{fill:var(--bg);stroke:var(--muted);stroke-width:1.1}
-.mk.city text{fill:var(--muted);font-weight:400;font-size:10px}
-.mk.city.cap text{font-weight:600;fill:var(--fg)}
+.mk.city circle{fill:var(--bg);stroke:var(--muted);stroke-width:1.1;pointer-events:none}
+.mk.city text{fill:var(--muted);font-weight:400;font-size:10px;pointer-events:none;cursor:default}
+.mk.city.cap text{font-weight:600;fill:var(--muted)}
 
 .tr-pf177{--mc:var(--tr-pf177)}
 .tr-pf70{--mc:var(--tr-pf70)}
@@ -201,10 +206,36 @@ a:hover{opacity:.88}
 .lrow i.hatch{width:14px;height:10px;border-radius:1px;border:1px solid var(--tr-land);background:repeating-linear-gradient(-45deg,transparent,transparent 2px,var(--tr-land) 2px,var(--tr-land) 3.5px)}
 .lhead{color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;margin-bottom:3px;font-family:var(--f-display);font-weight:600}
 
-.tip{position:absolute;pointer-events:none;z-index:5;max-width:290px;padding:8px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--surface);font-size:12px;box-shadow:var(--shadow)}
+.tip{position:absolute;pointer-events:none;z-index:12;max-width:300px;padding:8px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--surface);font-size:12px;box-shadow:var(--shadow)}
 .tip b{display:block;font-weight:600;line-height:1.25}
 .tip span{display:block;color:var(--muted);margin-top:2px;line-height:1.35}
-.sheet{display:none}
+.tip em{display:block;font-style:normal;color:var(--accent);font-size:11px;margin-top:4px;font-weight:500}
+
+/* Interactive on-map tender detail card (desktop bottom-right; stacks as bottom sheet on mobile) */
+.sheet:not([hidden]){
+  position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:10px;z-index:10;
+  width:min(360px,calc(100% - 20px));padding:11px 12px;border:1px solid var(--line2);border-radius:3px;
+  background:var(--surface);box-shadow:var(--shadow);display:grid;gap:7px;overflow:hidden;
+}
+.sheet>*{min-width:0}
+.sheet-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sheet-hd b{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.sheet-x{border:1px solid var(--line2);border-radius:3px;background:transparent;width:24px;height:24px;flex:none;display:grid;place-items:center;padding:0;color:var(--muted);font-size:15px;line-height:1}
+.sheet-x:hover{background:var(--surface2);color:var(--fg)}
+.sheet-sub{color:var(--muted);font-size:12px;line-height:1.35}
+.sheet-meta{display:flex;flex-wrap:wrap;gap:4px}
+.sheet-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.sheet-stat{padding:5px 7px;border:1px solid var(--line);border-radius:2px;background:var(--surface2);min-width:0}
+.sheet-stat b{display:block;font-family:var(--f-mono);font-size:12px;color:var(--fg);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-stat span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-note{font-size:12px;line-height:1.4;color:var(--fg);margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sheet-acts{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
+.sheet-acts button,.sheet-acts a{border:1px solid var(--line2);border-radius:3px;background:transparent;padding:5px 9px;font-size:11.5px;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:4px}
+.sheet-acts button:hover,.sheet-acts a:hover{background:var(--surface2)}
+.sheet-acts .pri{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:500}
+.sheet-acts .pri:hover{opacity:.9;background:var(--fg)}
+@keyframes panelFlash{0%{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}100%{background:var(--surface)}}
+.panel.flash .body{animation:panelFlash .55s ease-out}
 
 /* Right-hand Ledger Panel */
 .search{padding:10px 14px 0;position:relative}
@@ -284,8 +315,8 @@ a:hover{opacity:.88}
 .calc-cell span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.25}
 
 /* Terms comparison table */
-.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 12px}
-.tbl th,.tbl td{text-align:left;padding:6px 6px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 12px;table-layout:fixed}
+.tbl th,.tbl td{text-align:left;padding:6px 6px 6px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .tbl th{color:var(--muted);font-family:var(--f-display);text-transform:uppercase;letter-spacing:.07em;font-size:11.5px;border-top:0}
 .tbl td.now{color:var(--tr-pf177);font-weight:500}
 
@@ -312,9 +343,9 @@ a:hover{opacity:.88}
 
 @media (max-width:600px){.rname{display:none}}
 @media (max-width:960px){
-  html,body{height:auto}
-  .app{height:auto;display:block}
-  .main{display:block}
+  html,body{height:auto;overflow-x:clip}
+  .app{height:auto;display:block;max-width:100%;overflow-x:clip}
+  .main{display:block;max-width:100%}
   .mapwrap{height:min(64vh,540px)}
   .panel{border-left:0;border-top:1px solid var(--line)}
   .body{overflow:visible;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -324,11 +355,7 @@ a:hover{opacity:.88}
   .brand h1{font-size:24px}
   .kpi b{font-size:20px}
   .chip{padding:4px 7px;font-size:11px;gap:4px}
-  .sheet:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px;align-items:center;position:absolute;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:10px;padding:9px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--surface);font-size:12.5px;box-shadow:var(--shadow)}
-  .sheet b{grid-column:1;min-width:0;overflow-wrap:anywhere}
-  .sheet span{grid-column:1;grid-row:2;color:var(--muted);font-size:12px}
-  .sheet button{grid-row:1/3;border:1px solid var(--line2);border-radius:3px;background:transparent;padding:7px 10px}
-  .sheet #sheetgo{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:500}
+  .sheet:not([hidden]){left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));width:auto}
   .mapwrap.has-sheet .legend{display:none}
 }
 </style>
@@ -356,7 +383,7 @@ a:hover{opacity:.88}
         <summary>Legend</summary>
         <div class="lg" id="lg"></div>
       </details>
-      <div class="sheet" id="sheet" hidden><b id="sheetn"></b><span id="sheets"></span><button id="sheetgo">Details</button><button id="sheetx" aria-label="Clear selection">×</button></div>
+      <div class="sheet" id="sheet" hidden></div>
       <div class="tip" id="tip" hidden></div>
     </section>
     <aside class="panel" id="panel">
@@ -1731,8 +1758,14 @@ BASE.rivers.forEach(l=>sv('path',{class:'river',d:ringD(l.r)},gGeo));
 function mk(kind,it,cls,pri,tier,draw){
   const p=P(it.lon,it.lat),g=sv('g',{class:`mk kind-${kind} ${cls||''}`},gMk);
   const r=draw(g)||6,label=it.short||it.name;
-  if(it.id)sv('circle',{class:'halo',r:r+5.5},g);
+  if(it.id){
+    /* Generous invisible hit circle so pins are effortless to click over regional polygons */
+    sv('circle',{class:'hit',r:Math.max(r+7,13).toFixed(1)},g);
+    sv('circle',{class:'hover-ring',r:(r+4.5).toFixed(1)},g);
+    sv('circle',{class:'halo',r:(r+5.8).toFixed(1)},g);
+  }
   const t=sv('text',{x:r+5,y:4},g);t.textContent=label;
+  if(it.id){g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',`${it.name} — click for tender details`)}
   const m={g,x:p[0],y:p[1],r,t,pri,tier,len:label.length,label:true,kind,track:it.track||null,ox:0,oy:0,hit:!!it.id};
   marks.push(m);
   if(it.id){reg.set(it.id,{kind,item:it,node:g,pt:p,mark:m});hook(g,it.id)}
@@ -1827,6 +1860,7 @@ function settle(){
   for(const m of ms){
     const sx=m.x*k+view.tx+m.ox,sy=m.y*k+view.ty+m.oy;
     let show=m===selMark||m.tier===0||(m.tier===1&&z>=1.55)||(m.tier===2&&z>=2.7);
+    if(m.kind==='city'&&z>=4.5)show=false;
     if(isHidden(m)||sx<-40||sy<-20||sx>R.width+40||sy>R.height+20)show=false;
     if(show){
       const w=m.len*6.1+5,h=13;let ok=false;
@@ -1859,18 +1893,23 @@ function fit(ms){const r=size();k0=baseK(r);lastW=r.width;lastH=r.height;go(k0,r
 function zoomAt(f,cx,cy,ms){const k=Math.max(k0*.65,Math.min(k0*45,view.k*f));const wx=(cx-view.tx)/view.k,wy=(cy-view.ty)/view.k;go(k,cx-wx*k,cy-wy*k,ms)}
 
 map.addEventListener('wheel',e=>{e.preventDefault();const r=map.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-const ptrs=new Map();let moved=0,pinch=0;
-map.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(ptrs.size===2){const a=[...ptrs.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+const ptrs=new Map();let moved=0,pinch=0,downX=0,downY=0,wasDrag=false;
+map.addEventListener('pointerdown',e=>{
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  downX=e.clientX;downY=e.clientY;moved=0;wasDrag=false;
+  if(ptrs.size===2){const a=[...ptrs.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}
+});
 window.addEventListener('pointermove',e=>{
   if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
-  moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){map.classList.add('drag');tip.hidden=true}
-  if(ptrs.size===1){if(moved>4){cancelAnimationFrame(anim);view.tx+=dx;view.ty+=dy;apply()}}
+  moved=Math.hypot(e.clientX-downX,e.clientY-downY);
+  if(moved>7){wasDrag=true;map.classList.add('drag');tip.hidden=true}
+  if(ptrs.size===1){if(wasDrag){cancelAnimationFrame(anim);view.tx+=dx;view.ty+=dy;apply()}}
   else if(ptrs.size===2){const a=[...ptrs.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),r=map.getBoundingClientRect();
     if(pinch)zoomAt(d/pinch,(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top);pinch=d}
 });
 const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;if(!ptrs.size)setTimeout(()=>map.classList.remove('drag'),0)};
 window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
-map.addEventListener('click',e=>{if(moved>4)return;if(!e.target.closest('[data-id]'))select(null)});
+map.addEventListener('click',e=>{if(wasDrag)return;if(!e.target.closest('[data-id]'))select(null)});
 $('#zin').onclick=()=>{const r=size();zoomAt(1.65,r.width/2,r.height/2,220)};
 $('#zout').onclick=()=>{const r=size();zoomAt(1/1.65,r.width/2,r.height/2,220)};
 $('#zfit').onclick=()=>fit(360);
@@ -1906,21 +1945,79 @@ function hook(g,id){
   g.addEventListener('pointerenter',e=>{
     if(e.pointerType==='touch')return;
     const o=reg.get(id);
-    tip.innerHTML=`<b>${esc(o.item.name)}</b><span>${esc(summary(o))}</span>`;
+    const cta=o.kind==='region'?'Click region for land & property dossier':'Click pin or label for tender details';
+    tip.innerHTML=`<b>${esc(o.item.name)}</b><span>${esc(summary(o))}</span><em>${cta}</em>`;
     tip.hidden=false;
   });
   g.addEventListener('pointermove',e=>{
     if(tip.hidden)return;
     const r=wrap.getBoundingClientRect();
     let x=e.clientX-r.left+14,y=e.clientY-r.top+14;
-    if(x+300>r.width)x=Math.max(6,x-310);
-    if(y+80>r.height)y=Math.max(6,y-90);
+    if(x+310>r.width)x=Math.max(6,x-320);
+    if(y+92>r.height)y=Math.max(6,y-102);
     tip.style.left=x+'px';tip.style.top=y+'px';
   });
   g.addEventListener('pointerleave',()=>tip.hidden=true);
-  g.addEventListener('click',e=>{if(moved>4)return;e.stopPropagation();select(id,oIsReg(id)?true:false)});
+  g.addEventListener('click',e=>{if(wasDrag)return;e.stopPropagation();tip.hidden=true;select(id,oIsReg(id)?true:false)});
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();select(id,oIsReg(id)?true:false)}});
 }
 const oIsReg=id=>reg.get(id)&&reg.get(id).kind==='region';
+
+function renderSheet(o){
+  const sh=$('#sheet');
+  if(!o){sh.hidden=true;sh.innerHTML='';return}
+  const it=o.item;
+  if(o.kind==='region'){
+    sh.innerHTML=`
+      <div class="sheet-hd"><b>${esc(it.name)}</b><button class="sheet-x" data-sh="close" aria-label="Clear selection">×</button></div>
+      <div class="sheet-sub">Capital: ${esc(it.cap)} · ${esc(it.fez)}</div>
+      <div class="sheet-stats">
+        <div class="sheet-stat"><b style="color:var(--tr-land)">${fmtN(it.landHa,1)} ha</b><span>PF-177 non-ag land</span></div>
+        <div class="sheet-stat"><b>${it.reTotal} sites · ${it.stakes} stakes</b><span>${fmtN(it.reHa,1)} ha RE · ${it.readyLots} ready lots</span></div>
+      </div>
+      <p class="sheet-note">${esc(it.special)}</p>
+      <div class="sheet-acts">
+        <button class="pri" data-sh="panel">Full Regional Dossier →</button>
+        <button data-sh="zoom">Fit Region</button>
+      </div>`;
+  }else{
+    const tMeta=TRACK[it.track],sMeta=SECTOR[it.sector];
+    const firstFact=(it.facts&&it.facts[0])?`${it.facts[0][0]}: ${it.facts[0][1]}`:(it.alt||'');
+    const src0=(it.src&&it.src[0])?it.src[0]:null;
+    const shortVal=it.ha&&it.track==='land'?fmtHa(it.ha):(it.valTxt&&it.valTxt.length<=24?it.valTxt:(it.valM?`${fmtVal(it.valM)} scale`:it.status.split('·')[0].trim()));
+    sh.innerHTML=`
+      <div class="sheet-hd"><b>${esc(it.name)}</b><button class="sheet-x" data-sh="close" aria-label="Clear selection">×</button></div>
+      <div class="sheet-meta">
+        <span class="tag" style="--tc:${tMeta.col}">${esc(tMeta.short)}</span>
+        <span class="tag" style="--tc:${sMeta.col}">${esc(sMeta.n)}</span>
+        <span class="tag">${esc(it.region)}</span>
+      </div>
+      <div class="sheet-stats">
+        <div class="sheet-stat"><b>${it.pct!=null?it.pct+'% stake':(it.ha?fmtHa(it.ha):'See dossier')}</b><span>${esc(it.decree.split('·')[0].trim())}</span></div>
+        <div class="sheet-stat"><b>${esc(shortVal)}</b><span>${esc(it.status.split('·')[0].trim())}</span></div>
+      </div>
+      <p class="sheet-note">${esc(firstFact)}</p>
+      <div class="sheet-acts">
+        <button class="pri" data-sh="panel">Full Tender Dossier →</button>
+        <button data-sh="zoom">Zoom to Pin</button>
+        ${src0?`<a href="${esc(src0[1])}" target="_blank" rel="noopener">Source ↗</a>`:''}
+      </div>`;
+  }
+  sh.hidden=false;
+}
+
+$('#sheet').addEventListener('click',e=>{
+  const a=e.target.closest('[data-sh]');if(!a)return;
+  const act=a.dataset.sh;
+  if(act==='close')select(null);
+  else if(act==='zoom'&&sel)focusOn(sel,420);
+  else if(act==='panel'){
+    const p=$('#panel');
+    p.scrollIntoView({behavior:'smooth',block:'start'});
+    body.scrollTop=0;
+    p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');
+  }
+});
 
 function focusOn(id,ms){
   const o=reg.get(id);if(!o)return;
@@ -1935,17 +2032,15 @@ function focusOn(id,ms){
 function select(id,fly){
   if(sel&&reg.get(sel))reg.get(sel).node.classList.remove('sel');
   sel=id;selMark=null;const o=id?reg.get(id):null;
-  $('#sheet').hidden=!o;wrap.classList.toggle('has-sheet',!!o);
+  renderSheet(o);wrap.classList.toggle('has-sheet',!!o);
   if(!o){render();settle();return}
   o.node.classList.add('sel');
   if(o.kind==='region')gRegs.appendChild(o.node);
   if(o.mark){selMark=o.mark;gMk.appendChild(o.node)}
-  $('#sheetn').textContent=o.item.name;$('#sheets').textContent=summary(o);
   if(fly!==false)focusOn(id,420);else settle();
   if(o.kind==='region')regionDetail(o.item);else dealDetail(o);
+  const p=$('#panel');p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');
 }
-$('#sheetgo').onclick=()=>$('#panel').scrollIntoView({behavior:'smooth',block:'start'});
-$('#sheetx').onclick=()=>select(null);
 
 /* ---------- panel state & tabs ---------- */
 const TABS=[
@@ -1979,7 +2074,7 @@ function syncDirDim(){
 
 body.addEventListener('click',e=>{
   const b=e.target.closest('[data-go]');
-  if(b){select(b.dataset.go,true);if(narrow())wrap.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b){e.preventDefault();select(b.dataset.go,true);if(narrow())wrap.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('.back')){select(null);return}
   const dt=e.target.closest('[data-dt]');if(dt){dTrack=dt.dataset.dt;syncDirDim();render();return}
   const pa=e.target.closest('[data-pa]');if(pa){pfAx=pa.dataset.pa;render();return}
@@ -2065,6 +2160,7 @@ function dealDetail(o){
     m+=meter(lbl,it.pct/100,it.status||'',it.valTxt||fmtVal(it.valM),tMeta.col);
   }
   const landBox=it.ha?`<div class="statgrid" style="grid-template-columns:1fr 1fr"><div class="stat"><b style="color:var(--tr-land)">${fmtHa(it.ha)}</b><span>Associated land footprint</span></div><div class="stat"><b>${esc(it.region)}</b><span>Region (<a href="#" data-go="${it.regId}">open region dossier</a>)</span></div></div>`:'';
+  const linked84=DATA.pf177All.filter(x=>x.go===it.id);
   const rel=ALL_DEALS.filter(x=>x.id!==it.id&&x.regId===it.regId).slice(0,5);
 
   body.innerHTML=`<button class="back">← Back to ${esc(TABS.find(t=>t[0]===tab)[1])}</button>
@@ -2078,6 +2174,10 @@ function dealDetail(o){
       ${it.valTxt?`<dt>Valuation / Scale</dt><dd>${esc(it.valTxt)}</dd>`:''}
       ${(it.facts||[]).map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}
     </dl>
+    ${linked84.length?`<h3>Official PF-177 tender registry (${linked84.length} ${linked84.length===1?'entity':'entities'} linked to this pin)</h3>
+      <table class="tbl"><thead><tr><th>Entity &amp; STIR</th><th>Annex</th><th>Stake</th></tr></thead><tbody>
+      ${linked84.map(x=>`<tr><td><b>${esc(x.name)}</b> <span style="color:var(--muted)">(${esc(x.form)})</span><div class="note" style="font-size:11px">STIR ${esc(x.stir)} · ${esc(x.parent)}</div></td><td style="white-space:nowrap">${esc(x.ax)}</td><td class="now" style="font-family:var(--f-mono);white-space:nowrap">${x.pct}%</td></tr>`).join('')}
+      </tbody></table>`:''}
     ${it.risks&&it.risks.length?`<h3>Deal intelligence &amp; risk notes</h3><ul class="risks">${it.risks.map(r=>`<li class="${it.track==='contested'?'alert':''}">${esc(r)}</li>`).join('')}</ul>`:''}
     ${rel.length?`<h3>Other mapped deals in ${esc(it.region)}</h3><ul class="list">${rel.map(x=>row(x.id,rowColor(x),x.name,dealMetric(x),`${TRACK[x.track].short} · ${x.status}`,null,swClass(x))).join('')}</ul>`:''}
     ${it.approx?`<p class="approx"><b>Position.</b> ${esc(it.approx)}</p>`:''}
