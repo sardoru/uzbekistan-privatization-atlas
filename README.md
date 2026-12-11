@@ -147,7 +147,7 @@ uzbekistan-privatization-atlas/
 │       └── og@2x.png           Retina 2400×1260 master share image
 └── src/
     ├── base.json               Natural Earth borders/rivers/lakes/cities + geoBoundaries 14 UZB regions
-    ├── d_sources.js            Canonical linked bibliography (49 primary & analytical sources + 6 MIIT PDFs)
+    ├── d_sources.js            Canonical linked bibliography (50 primary & analytical sources + 6 MIIT PDFs)
     ├── d_regions.js            All 14 oblasts with exact PF-177 Annex 1, 7, 7a, 8 & 9 metrics
     ├── d_pf177_registry.js     Complete official 84-company PF-177 registry (STIR IDs & stakes)
     ├── d_entities.js           Mapped PF-177 stakes, PF-70 tenders, 10 TPPs & UzNIF/IPO flagships

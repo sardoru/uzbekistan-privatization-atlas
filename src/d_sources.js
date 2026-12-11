@@ -29,6 +29,7 @@ const S={
   ipo12:['UzDaily: Uzbekistan to conduct IPOs of 12 major SOEs (2025–2028)','https://www.uzdaily.uz/en/uzbekistan-to-conduct-ipos-of-12-major-state-owned-companies-between-2025-and-2028/'],
   nmmc:['Mining.com: Navoi MMC (world #4 gold producer) IPO pacing & state dividend pause','https://www.mining.com/web/worlds-fourth-largest-gold-miners-ipo-is-said-to-be-paused/'],
   uzauto:['ATBA USA: UzAuto Motors (99.7%) & Powertrain (100%) privatization tender (Alvarez & Marsal)','https://atbausa.org/uzauto-motors-uzbekistan-privatization/'],
+  airprod:['Air Products: US$1 billion acquisition & operation of Uzbekistan GTL syngas complex (2 ASUs, 2 ATRs, H₂ unit)','https://www.airproducts.com/company/innovation/uzbekistan-gas-to-liquid-facility'],
   fitch:['Fitch Ratings: Uzbekistan bank privatization supported by more focused program (Nov 2025)','https://www.fitchratings.com/research/banks/uzbekistan-bank-privatization-supported-by-more-focused-program-11-11-2025'],
   spbank:['S&P Global Ratings: Asakabank UZS 1.2T capitalization & planned EBRD stake','https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3656851'],
   mobiuz:['Fergana Agency: Mobiuz sold for $351M (+ $500M commitment) to US consortium (June 2026)','https://en.fergana.agency/news/147061/'],

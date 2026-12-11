@@ -415,22 +415,24 @@ D.entities=[
  ],
  approx:'Placed at UzAuto Motors Powertrain plant, Sergeli industrial zone, Tashkent.',src:[S.pdfumpt,S.miitpdf,S.lex145,S.uzauto,S.usuz7]},
 
-{id:'t-uzgtl',name:'Uzbekistan GTL LLC',short:'Uzbekistan GTL',alt:'100% state stake · 235.7 ha site · $400.3M net rev · $2.3B assets · 1.6 Mt/yr fuel',
+{id:'t-uzgtl',name:'Uzbekistan GTL LLC',short:'Uzbekistan GTL',alt:'100% state stake · 235.7 ha · $400.3M rev · $2.3B assets · Air Products $1B syngas complex carve-out',
  lat:38.528,lon:65.792,region:'Kashkadarya',regId:'reg-kashkadarya',track:'pf70',sector:'energy',kind:'corp',
- pct:100,ha:235.7,valM:2300,valTxt:'$400.3M rev · $2.3B assets · 235.7 ha',status:'PQ-145 #6 · Audit & Debt Restructuring',
+ pct:100,ha:235.7,valM:2300,valTxt:'$400.3M rev · $2.3B assets · $1B AP syngas',status:'PQ-145 #6 · Audit & Debt Restructuring',
  decree:'PQ-145 (21 Apr 2025) #6 & PF-70 · Uzbekneftegaz',
  deck:S.pdfgtl,
  facts:[
   ['State stake offered','100% of Uzbekistan GTL LLC via Uzbekneftegaz (PQ-145 schedule: consultant Q3 2025, public sale announcement Q2 2026).'],
-  ['Official MIIT financials','Net Revenue: $400.3 million · Total Assets: $2.3 billion (original $3.42B build with Sasol / Haldor Topsoe / Chevron Fischer-Tropsch trains).'],
-  ['Associated land & capacity','235.7-hectare fully integrated industrial site adjacent to Shurtan; 3.6 bcm/yr gas intake producing 1.6 million tonnes/yr of Euro-6 synthetic diesel, aviation kerosene & naphtha (MIIT deck highlights $80–120/t export premium to Turkey & Balkans + 6% CAGR air-cargo kerosene growth).'],
+  ['Official MIIT financials','Net Revenue: $400.3 million · Total Assets: $2.3 billion (original $3.42B build with Sasol / Haldor Topsoe / Chevron Fischer-Tropsch trains; ~$1B front-end syngas complex carved out to Air Products).'],
+  ['Air Products $1B carve-out','Air Products signed a US$1 billion investment agreement with the Government of Uzbekistan and Uzbekneftegaz (UNG) to acquire, own, and operate the natural gas-to-syngas complex inside Uzbekistan GTL — specifically two large-scale Air Separation Units (ASUs), two large-scale Auto-Thermal Reforming (ATR) units, and a Hydrogen production unit. Air Products supplies oxygen, nitrogen, hydrogen, and syngas under a long-term take-or-pay / fixed-fee contract, while UNG supplies natural gas feedstock and utilities and offtakes all synthetic fuel products.'],
+  ['Associated land & capacity','235.7-hectare fully integrated industrial site adjacent to Shurtan — one of only 5 gas-to-liquid plants worldwide. Processes up to 3.6 bcm/yr of natural gas into 1.5–1.6 million tonnes/yr of Euro-6 synthetic diesel, aviation kerosene & naphtha (MIIT deck highlights $80–120/t export premium to Turkey & Balkans + 6% CAGR air-cargo kerosene growth).'],
   ['Status (2026)','UzSAMA drafted privatization/IPO concepts and audits; legacy project-finance debt restructuring and feed-gas guarantees remain gating milestones.']
  ],
  risks:[
-  'Feedstock risk: Uzbekistan\'s natural gas output dropped 16.4% YoY in Jan–Sep 2026, squeezing the 3.6 bcm/yr gas allocation to GTL.',
+  'Take-or-pay carve-out obligation: Air Products owns and operates the core front-end syngas train (2 ASUs, 2 ATRs, H₂ unit) under a long-term fixed-fee / take-or-pay supply agreement — any GTL equity buyer inherits this fixed industrial-gas tolling commitment.',
+  'Feedstock risk: Uzbekistan\'s natural gas output dropped 16.4% YoY in Jan–Sep 2026, squeezing the 3.6 bcm/yr gas allocation UNG must deliver to GTL.',
   'Heavy legacy debt service to Chinese, Korean, and Russian lenders must be restructured before international strategic oil majors bid.'
  ],
- approx:'Placed directly at the 235.7 ha Uzbekistan GTL plant site near Shurtan, Guzar district, Kashkadarya.',src:[S.pdfgtl,S.miitpdf,S.lex145,S.usuz7,S.cappa70]},
+ approx:'Placed directly at the 235.7 ha Uzbekistan GTL plant site near Shurtan, Guzar district, Kashkadarya.',src:[S.pdfgtl,S.airprod,S.miitpdf,S.lex145,S.usuz7,S.cappa70]},
 
 {id:'t-navoiyazot',name:'Navoiyazot JSC',short:'Navoiyazot',alt:'75% state stake · Uzbekistan\'s largest chemical & fertilizer complex',
  lat:40.092,lon:65.324,region:'Navoi',regId:'reg-navoi',track:'pf70',sector:'agro',kind:'corp',

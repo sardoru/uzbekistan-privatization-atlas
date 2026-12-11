@@ -99,7 +99,7 @@ D.sources=[
  S.lex177,S.lex145,S.law907,S.gov177,S.davsec,S.invguide,S.invcat7,S.usuz7,
  S.miitpdf,S.pdfuam,S.pdfumpt,S.pdfagl,S.pdfgtl,S.pdfumk,
  S.dav,S.eauk,S.casp177,S.tca177,S.gaz177,S.spot177,S.ifx177,S.pac177,
- S.lse,S.cleary,S.uznif,S.cappa70,S.ipo12,S.nmmc,S.uzauto,S.fitch,S.spbank,S.mobiuz,
+ S.lse,S.cleary,S.uznif,S.cappa70,S.ipo12,S.nmmc,S.uzauto,S.airprod,S.fitch,S.spbank,S.mobiuz,
  S.samauto,S.humo,S.saneg1,S.saneg2,S.saneg3,S.uzpost,S.seabr,S.newtash,S.syrd,S.tot55,
  S.rferl,S.ics26,S.imf26,S.wb,S.ebrd,S.geob,S.ne
 ];
